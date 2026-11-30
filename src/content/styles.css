@@ -1,7 +1,6 @@
-/* ==========================================================================
-   Teams Week Session Controller - Main Stylesheet
-   تصميم لوحة التحكم العائمة وعناصر الإضافة
-   ========================================================================== */
+/**
+ * Teams Week Controller: styles injected into the page.
+ */
 
 /* Calendar Elements Highlight During Execution */
 .twc-highlight-active {

@@ -1,7 +1,5 @@
 /**
- * Teams / Outlook Week Session Controller - Content Script v1.0.7
- * الوضع الذكي السريع التفاعلي (Adaptive Smart Mode)
- * إزالة التمييز الأخضر بعد الانتهاء + معالجة ذاتية ذكية للأحداث المتكررة وزر الخيارات
+ * Teams Week Controller: content script.
  */
 
 (function () {

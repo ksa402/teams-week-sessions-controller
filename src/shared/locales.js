@@ -1,4 +1,7 @@
-// Auto-generated locale dictionaries for instant Teams in-page language switching
+/**
+ * Teams Week Controller: interface translations.
+ */
+
 (function(global) {
   global.TWC_I18N = {
   "ar": {

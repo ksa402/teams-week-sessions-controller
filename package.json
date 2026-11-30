@@ -1,0 +1,17 @@
+{
+  "name": "teams-week-quota",
+  "version": "1.0.9",
+  "private": true,
+  "scripts": {
+    "format": "prettier --write src",
+    "format:check": "prettier --check src",
+    "lint": "eslint src",
+    "package": "python tools/package.py"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1"
+  }
+}

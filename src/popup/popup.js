@@ -1,3 +1,7 @@
+/**
+ * Teams Week Controller: toolbar popup logic.
+ */
+
 document.addEventListener('DOMContentLoaded', async () => {
   let currentLang = 'ar';
   let currentDict = {};

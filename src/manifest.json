@@ -3,7 +3,7 @@
   "default_locale": "ar",
   "name": "__MSG_appName__",
   "short_name": "__MSG_appShortName__",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "__MSG_appDesc__",
   "icons": {
     "16": "icons/icon16.png",
@@ -12,7 +12,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_popup": "popup.html",
+    "default_popup": "popup/popup.html",
     "default_title": "__MSG_popupTitle__",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -53,8 +53,13 @@
       ],
       "all_frames": true,
       "match_about_blank": true,
-      "js": ["locales.js", "content.js"],
-      "css": ["styles.css"],
+      "js": [
+        "shared/locales.js",
+        "content/content.js"
+      ],
+      "css": [
+        "content/styles.css"
+      ],
       "run_at": "document_idle"
     }
   ]

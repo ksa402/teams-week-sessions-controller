@@ -1412,7 +1412,7 @@
         <div id="twc-sessions-container" class="twc-sessions-box" style="display: none;"></div>
 
         <div class="twc-footer">
-          <a href="https://buymeacoffee.com/hxh3mk" target="_blank" rel="noopener noreferrer" class="twc-coffee-link" id="twc-coffee-btn">
+          <a href="https://buymeacoffee.com/ksa402" target="_blank" rel="noopener noreferrer" class="twc-coffee-link" id="twc-coffee-btn">
             <span class="twc-coffee-icon">☕</span>
             <span>${escapeHtml(t('buyMeACoffee', 'ادعمني بقهوة ☕'))}</span>
           </a>
@@ -1489,7 +1489,7 @@
 
     document.getElementById('twc-coffee-btn')?.addEventListener('click', (e) => {
       e.stopPropagation();
-      window.open('https://buymeacoffee.com/hxh3mk', '_blank');
+      window.open('https://buymeacoffee.com/ksa402', '_blank');
     });
   }
 
@@ -1619,6 +1619,8 @@
     } else {
       const existing = document.getElementById('twc-floating-widget');
       if (existing) existing.remove();
+      // Forget the count so the widget is recreated when the same number of sessions appears again
+      lastFoundCount = 0;
     }
   }
 

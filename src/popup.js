@@ -167,9 +167,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     coffeeBtn.addEventListener('click', (e) => {
       e.preventDefault();
       if (typeof chrome !== 'undefined' && chrome.tabs?.create) {
-        chrome.tabs.create({ url: 'https://buymeacoffee.com/hxh3mk' });
+        chrome.tabs.create({ url: 'https://buymeacoffee.com/ksa402' });
       } else {
-        window.open('https://buymeacoffee.com/hxh3mk', '_blank');
+        window.open('https://buymeacoffee.com/ksa402', '_blank');
       }
     });
   }

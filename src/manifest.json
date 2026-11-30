@@ -21,10 +21,7 @@
       "128": "icons/icon128.png"
     }
   },
-  "permissions": [
-    "storage",
-    "activeTab"
-  ],
+  "permissions": ["storage", "activeTab"],
   "host_permissions": [
     "https://teams.cloud.microsoft/*",
     "https://*.teams.cloud.microsoft/*",
@@ -53,13 +50,8 @@
       ],
       "all_frames": true,
       "match_about_blank": true,
-      "js": [
-        "shared/locales.js",
-        "content/content.js"
-      ],
-      "css": [
-        "content/styles.css"
-      ],
+      "js": ["shared/locales.js", "content/content.js"],
+      "css": ["content/styles.css"],
       "run_at": "document_idle"
     }
   ]

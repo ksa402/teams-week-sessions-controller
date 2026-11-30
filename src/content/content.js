@@ -17,10 +17,10 @@
       disableMic: true,
       disableCamera: true,
       disableChat: true,
-      disableReactions: true
+      disableReactions: true,
     },
     logs: [],
-    widgetCollapsed: false
+    widgetCollapsed: false,
   };
 
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -47,7 +47,7 @@
   function isContainerBusy(container) {
     if (!container) return false;
     const spinner = container.querySelector(
-      '.fui-Spinner, .ms-Spinner, [role="progressbar"], [aria-busy="true"], .loading-indicator'
+      '.fui-Spinner, .ms-Spinner, [role="progressbar"], [aria-busy="true"], .loading-indicator',
     );
     return spinner && isElementVisible(spinner);
   }
@@ -120,7 +120,7 @@
 
       const buttonEl = parentEl.querySelector('[role="button"]') || parentEl;
       const title = buttonEl.getAttribute('title') || buttonEl.getAttribute('aria-label') || 'حصة بدون عنوان';
-      
+
       // Support both Arabic comma '،' and standard comma ',' across all languages
       const parts = title.split(/[،,]/);
       const cleanTitle = parts[0] ? parts[0].replace(/\n.*$/, '').trim() : 'حصة دراسية';
@@ -133,23 +133,25 @@
         fullTitle: title,
         title: cleanTitle,
         time: timeInfo,
-        status: 'pending'
+        status: 'pending',
       });
     });
 
     if (uniqueMap.size === 0) {
-      const fallbackButtons = Array.from(document.querySelectorAll(
-        '.calendar-SelectionStyles-resizeBoxParent div[role="button"], ' +
-        'div[data-calitemid], ' +
-        'div[role="button"][aria-description*="Shift F10"], ' +
-        'div[role="button"][aria-label*="Online meeting"], ' +
-        'div[role="button"][aria-label*="اجتماع عبر الإنترنت"], ' +
-        'div[role="button"][aria-label*="Teams"], ' +
-        'div[role="button"][aria-label*="reunión"], ' +
-        'div[role="button"][aria-label*="besprechung"], ' +
-        'div[role="button"][aria-label*="réunion"], ' +
-        'div[role="button"][aria-label*="toplantı"]'
-      ));
+      const fallbackButtons = Array.from(
+        document.querySelectorAll(
+          '.calendar-SelectionStyles-resizeBoxParent div[role="button"], ' +
+            'div[data-calitemid], ' +
+            'div[role="button"][aria-description*="Shift F10"], ' +
+            'div[role="button"][aria-label*="Online meeting"], ' +
+            'div[role="button"][aria-label*="اجتماع عبر الإنترنت"], ' +
+            'div[role="button"][aria-label*="Teams"], ' +
+            'div[role="button"][aria-label*="reunión"], ' +
+            'div[role="button"][aria-label*="besprechung"], ' +
+            'div[role="button"][aria-label*="réunion"], ' +
+            'div[role="button"][aria-label*="toplantı"]',
+        ),
+      );
 
       fallbackButtons.forEach((btn, idx) => {
         const title = btn.getAttribute('title') || btn.getAttribute('aria-label') || `حصة ${idx + 1}`;
@@ -164,7 +166,7 @@
           fullTitle: title,
           title: cleanTitle,
           time: timeInfo,
-          status: 'pending'
+          status: 'pending',
         });
       });
     }
@@ -178,22 +180,28 @@
     if (!container) return null;
 
     // 1. Fluent UI icon attribute: data-icon-name="Edit"
-    const iconBtn = container.querySelector('button:has([data-icon-name="Edit"]), [data-icon-name="Edit"]')?.closest('button');
+    const iconBtn = container
+      .querySelector('button:has([data-icon-name="Edit"]), [data-icon-name="Edit"]')
+      ?.closest('button');
     if (iconBtn && isElementVisible(iconBtn)) return iconBtn;
 
     const allButtons = Array.from(container.querySelectorAll('button'));
 
     // 2. Icon glyph check (\ue70f is Fluent UI Edit glyph )
-    const glyphBtn = allButtons.find(b => isElementVisible(b) && (b.innerHTML.includes('\ue70f') || b.textContent.includes('\ue70f')));
+    const glyphBtn = allButtons.find(
+      (b) => isElementVisible(b) && (b.innerHTML.includes('\ue70f') || b.textContent.includes('\ue70f')),
+    );
     if (glyphBtn) return glyphBtn;
 
     // 3. Command bar primary command (in Teams Peek, Edit is structurally the first action button in the command bar)
-    const primaryCmdBtn = container.querySelector('.ms-CommandBar-primaryCommand .ms-OverflowSet-item:first-child button, .ms-CommandBar button:first-of-type');
+    const primaryCmdBtn = container.querySelector(
+      '.ms-CommandBar-primaryCommand .ms-OverflowSet-item:first-child button, .ms-CommandBar button:first-of-type',
+    );
     if (primaryCmdBtn && isElementVisible(primaryCmdBtn)) return primaryCmdBtn;
 
     // 4. Multilingual text / aria-label / name regex
     const editRegex = /^(تحرير|edit|modifier|bearbeiten|editar|modifica|düzenle|изменить|ред\.|编辑|編集)$/i;
-    const textBtn = allButtons.find(b => {
+    const textBtn = allButtons.find((b) => {
       if (!isElementVisible(b)) return false;
       const name = (b.getAttribute('name') || '').trim();
       const aria = (b.getAttribute('aria-label') || '').trim();
@@ -215,7 +223,8 @@
     // Helper: exclude generic "More options" / overflow buttons
     function isGenuineMeetingOptions(btn) {
       if (!isElementVisible(btn)) return false;
-      if (btn.hasAttribute('data-overflow-menu') || btn.querySelector('[data-icon-name="More"]')) return false;
+      if (btn.hasAttribute('data-overflow-menu') || btn.querySelector('[data-icon-name="More"]'))
+        return false;
       const aria = (btn.getAttribute('aria-label') || '').trim();
       const title = (btn.getAttribute('title') || '').trim();
       const tooltip = (btn.getAttribute('tooltip') || '').trim();
@@ -227,46 +236,63 @@
     const modalBtns = Array.from(editor.querySelectorAll('button')).filter(isGenuineMeetingOptions);
 
     // 1. Icon font glyph check (\uf6b2 or \uf6a9 are the Teams Meeting Options glyphs  / )
-    const glyphBtn = modalBtns.find(b => {
+    const glyphBtn = modalBtns.find((b) => {
       const html = b.innerHTML;
       return html.includes('\uf6b2') || html.includes('\uf6a9');
     });
     if (glyphBtn) return glyphBtn;
 
     // 2. Icon data attribute
-    const iconBtn = editor.querySelector(
-      'button:has([data-icon-name="MeetingOptions"]), [data-icon-name="MeetingOptions"]'
-    )?.closest('button');
+    const iconBtn = editor
+      .querySelector('button:has([data-icon-name="MeetingOptions"]), [data-icon-name="MeetingOptions"]')
+      ?.closest('button');
     if (iconBtn && isGenuineMeetingOptions(iconBtn)) return iconBtn;
 
     // 3. Proximity to Online Meeting toggle switch inside event form
     const switchEl = editor.querySelector(
       '.fui-Switch input[id*="switch"], ' +
-      '.fui-Switch input[aria-label*="Teams"], ' +
-      '[data-app-section="EventForm"] .fui-Switch input'
+        '.fui-Switch input[aria-label*="Teams"], ' +
+        '[data-app-section="EventForm"] .fui-Switch input',
     );
     if (switchEl) {
-      const switchParent = switchEl.closest('.ms-Modal, [role="dialog"], [data-app-section="EventForm"], form') || switchEl.parentElement?.parentElement?.parentElement;
+      const switchParent =
+        switchEl.closest('.ms-Modal, [role="dialog"], [data-app-section="EventForm"], form') ||
+        switchEl.parentElement?.parentElement?.parentElement;
       if (switchParent) {
-        const nearbyBtns = Array.from(switchParent.querySelectorAll('button')).filter(isGenuineMeetingOptions);
-        const nearbyOptBtn = nearbyBtns.find(b => {
+        const nearbyBtns = Array.from(switchParent.querySelectorAll('button')).filter(
+          isGenuineMeetingOptions,
+        );
+        const nearbyOptBtn = nearbyBtns.find((b) => {
           const html = b.innerHTML;
-          const a = (b.getAttribute('aria-label') || '');
+          const a = b.getAttribute('aria-label') || '';
           const t = (b.textContent || '').trim();
-          return html.includes('\uf6b2') || html.includes('\uf6a9') || /meeting.*option|خيارات الاجتماع|^الخيارات$/i.test(a) || t === 'الخيارات' || t === 'Options';
+          return (
+            html.includes('\uf6b2') ||
+            html.includes('\uf6a9') ||
+            /meeting.*option|خيارات الاجتماع|^الخيارات$/i.test(a) ||
+            t === 'الخيارات' ||
+            t === 'Options'
+          );
         });
         if (nearbyOptBtn) return nearbyOptBtn;
       }
     }
 
     // 4. Multilingual aria-label / title / tooltip regex (strictly meeting options or exact "الخيارات")
-    const optAriaRegex = /(?:خيارات الاجتماع|^الخيارات$|meeting.*option|online.*meeting.*option|opciones de reunión|besprechungsoptionen|toplantı seçenekleri|настройки собрания|会议选项|会議のオプション)/i;
-    let btn = modalBtns.find(b => {
+    const optAriaRegex =
+      /(?:خيارات الاجتماع|^الخيارات$|meeting.*option|online.*meeting.*option|opciones de reunión|besprechungsoptionen|toplantı seçenekleri|настройки собрания|会议选项|会議のオプション)/i;
+    let btn = modalBtns.find((b) => {
       const aria = (b.getAttribute('aria-label') || '').trim();
       const title = (b.getAttribute('title') || '').trim();
       const tooltip = (b.getAttribute('tooltip') || '').trim();
       const txt = (b.textContent || '').trim();
-      return optAriaRegex.test(aria) || optAriaRegex.test(title) || optAriaRegex.test(tooltip) || txt === 'الخيارات' || txt === 'Options';
+      return (
+        optAriaRegex.test(aria) ||
+        optAriaRegex.test(title) ||
+        optAriaRegex.test(tooltip) ||
+        txt === 'الخيارات' ||
+        txt === 'Options'
+      );
     });
     if (btn) return btn;
 
@@ -276,19 +302,22 @@
   // --- Global Finder for Apply Button (100% Language-Agnostic) ---
   function findApplyButton() {
     // 1. Structural Match: In Meeting Options panel, the Apply button is the SOLE action button in the footer below <main>
-    const optionsContainer = document.getElementById('meetingOptionsHeader')?.closest('[role="dialog"], .ms-Modal, [role="document"], body') ||
-                             document.body;
+    const optionsContainer =
+      document
+        .getElementById('meetingOptionsHeader')
+        ?.closest('[role="dialog"], .ms-Modal, [role="document"], body') || document.body;
     const footerApplyBtn = optionsContainer.querySelector(
       'main ~ div button.fui-Button, main + div button.fui-Button, ' +
-      'div[class*="___ukf1cd0"] button, div[class*="___3ppudn0"] button, ' +
-      'main ~ div button, main + div button'
+        'div[class*="___ukf1cd0"] button, div[class*="___3ppudn0"] button, ' +
+        'main ~ div button, main + div button',
     );
     if (footerApplyBtn && isElementVisible(footerApplyBtn)) return footerApplyBtn;
 
     // 2. Multilingual aria-label / title / text match
-    const applyRegex = /^(تطبيق|apply|aplicar|appliquer|übernehmen|uygula|применить|应用|適用|toepassen|applicare|tilføj|använd)$/i;
+    const applyRegex =
+      /^(تطبيق|apply|aplicar|appliquer|übernehmen|uygula|применить|应用|適用|toepassen|applicare|tilføj|använd)$/i;
     const allButtons = Array.from(optionsContainer.querySelectorAll('button'));
-    let btn = allButtons.find(b => {
+    let btn = allButtons.find((b) => {
       if (!isElementVisible(b)) return false;
       const text = (b.textContent || '').trim();
       const label = (b.getAttribute('aria-label') || '').trim();
@@ -299,7 +328,7 @@
 
     // 3. Fallback: Search globally if container query was constrained
     const globalBtns = Array.from(document.querySelectorAll('button.fui-Button, button'));
-    btn = globalBtns.find(b => {
+    btn = globalBtns.find((b) => {
       if (!isElementVisible(b)) return false;
       const text = (b.textContent || '').trim();
       const label = (b.getAttribute('aria-label') || '').trim();
@@ -311,9 +340,9 @@
   // --- Check if Apply Button is in Disabled / Saved state ---
   function isApplyButtonDisabled(btn) {
     if (!btn) return true;
-    return btn.disabled === true ||
-           btn.hasAttribute('disabled') ||
-           btn.getAttribute('aria-disabled') === 'true';
+    return (
+      btn.disabled === true || btn.hasAttribute('disabled') || btn.getAttribute('aria-disabled') === 'true'
+    );
   }
 
   // --- Generic Language-Agnostic Modal Close Finder ---
@@ -321,21 +350,28 @@
     if (!container) return null;
 
     // 1. Icon with data-icon-name DismissRegular / Dismiss / Cancel
-    const iconBtn = container.querySelector('button i[data-icon-name*="Dismiss"], button i[data-icon-name*="Cancel"]')?.closest('button');
+    const iconBtn = container
+      .querySelector('button i[data-icon-name*="Dismiss"], button i[data-icon-name*="Cancel"]')
+      ?.closest('button');
     if (iconBtn && isElementVisible(iconBtn)) return iconBtn;
 
     // 2. Glyph check: \uf369 () or \ue6c3 ()
     const allBtns = Array.from(container.querySelectorAll('button'));
-    const glyphBtn = allBtns.find(b => isElementVisible(b) && (b.innerHTML.includes('\uf369') || b.innerHTML.includes('\ue6c3')));
+    const glyphBtn = allBtns.find(
+      (b) => isElementVisible(b) && (b.innerHTML.includes('\uf369') || b.innerHTML.includes('\ue6c3')),
+    );
     if (glyphBtn) return glyphBtn;
 
     // 3. ms-Button--icon in modal header
-    const modalIconBtn = container.querySelector('.ms-Modal button.ms-Button--icon, button.root-220, button[class*="close-button"]');
+    const modalIconBtn = container.querySelector(
+      '.ms-Modal button.ms-Button--icon, button.root-220, button[class*="close-button"]',
+    );
     if (modalIconBtn && isElementVisible(modalIconBtn)) return modalIconBtn;
 
     // 4. Multilingual aria-label / title
-    const closeRegex = /^(إغلاق|close|fermer|schließen|cerrar|fechar|kapat|закрыть|关闭|閉じる|dismiss|cancel)$/i;
-    const namedBtn = allBtns.find(b => {
+    const closeRegex =
+      /^(إغلاق|close|fermer|schließen|cerrar|fechar|kapat|закрыть|关闭|閉じる|dismiss|cancel)$/i;
+    const namedBtn = allBtns.find((b) => {
       if (!isElementVisible(b)) return false;
       const aria = (b.getAttribute('aria-label') || '').trim();
       const title = (b.getAttribute('title') || '').trim();
@@ -361,7 +397,9 @@
     }
 
     // 3. Fallback: Close button in options dialog
-    const optDialog = document.getElementById('meetingOptionsHeader')?.closest('[role="dialog"], .ms-Modal, body') || document.body;
+    const optDialog =
+      document.getElementById('meetingOptionsHeader')?.closest('[role="dialog"], .ms-Modal, body') ||
+      document.body;
     return findModalCloseButton(optDialog);
   }
 
@@ -369,18 +407,25 @@
   function findDiscardButtonInEventForm(eventForm) {
     if (!eventForm) return null;
     const discardRegex = /(?:تجاهل|discard|abandonner|verwerfen|descartar|atla|отклонить|放弃|破棄)/i;
-    return Array.from(eventForm.querySelectorAll('button')).find(b => {
-      const text = (b.textContent || '').trim();
-      const aria = (b.getAttribute('aria-label') || '').trim();
-      return discardRegex.test(text) || discardRegex.test(aria);
-    }) || null;
+    return (
+      Array.from(eventForm.querySelectorAll('button')).find((b) => {
+        const text = (b.textContent || '').trim();
+        const aria = (b.getAttribute('aria-label') || '').trim();
+        return discardRegex.test(text) || discardRegex.test(aria);
+      }) || null
+    );
   }
 
   // --- Check for Unsaved Changes Warning Dialog (Language-Agnostic) ---
   function findUnsavedChangesDialog() {
-    const dialogs = Array.from(document.querySelectorAll('[role="dialog"], [role="alertdialog"], .ms-Dialog, .fui-DialogSurface, .ms-Modal'));
-    const unsavedRegex = /(?:غير محفوظة|تجاهل عمليات التحرير|unsaved changes|discard edits|enregistrées|ungespeicherte|sin guardar|não salvas|kaydedilmemiş|несохранен|未保存)/i;
-    return dialogs.find(d => {
+    const dialogs = Array.from(
+      document.querySelectorAll(
+        '[role="dialog"], [role="alertdialog"], .ms-Dialog, .fui-DialogSurface, .ms-Modal',
+      ),
+    );
+    const unsavedRegex =
+      /(?:غير محفوظة|تجاهل عمليات التحرير|unsaved changes|discard edits|enregistrées|ungespeicherte|sin guardar|não salvas|kaydedilmemiş|несохранен|未保存)/i;
+    return dialogs.find((d) => {
       if (!isElementVisible(d)) return false;
       const text = (d.textContent || '').trim();
       if (unsavedRegex.test(text)) return true;
@@ -388,7 +433,7 @@
         const btns = Array.from(d.querySelectorAll('button'));
         if (btns.length >= 2) {
           const discardRegex = /(?:تجاهل|discard|abandonner|verwerfen|descartar)/i;
-          if (btns.some(b => discardRegex.test(b.textContent || ''))) return true;
+          if (btns.some((b) => discardRegex.test(b.textContent || ''))) return true;
         }
       }
       return false;
@@ -402,13 +447,13 @@
 
     logMessage('🛡️ تنبيه "التغييرات غير محفوظة"! النقر فوراً على "متابعة التحرير"...');
     const buttons = Array.from(unsavedDialog.querySelectorAll('button'));
-    
+
     // Target "Continue editing" / "متابعة التحرير"
     const continueRegex = /(?:متابعة|continue|keep|poursuivre|weiter|continuar|devam|продолж|继续|続ける)/i;
     const discardRegex = /(?:تجاهل|discard|abandonner|verwerfen|descartar|atla|отклонить|放弃|破棄)/i;
 
     // 1. Explicit continue button
-    let continueBtn = buttons.find(b => {
+    let continueBtn = buttons.find((b) => {
       const t = (b.textContent || '').trim();
       const aria = (b.getAttribute('aria-label') || '').trim();
       return (continueRegex.test(t) || continueRegex.test(aria)) && !discardRegex.test(t);
@@ -416,7 +461,7 @@
 
     // 2. Fallback: Secondary button in dialog (the non-destructive one)
     if (!continueBtn && buttons.length >= 2) {
-      continueBtn = buttons.find(b => {
+      continueBtn = buttons.find((b) => {
         const t = (b.textContent || '').trim();
         return !discardRegex.test(t) && !b.classList.contains('fui-Button--danger');
       });
@@ -461,13 +506,14 @@
       const applyBtn = findApplyButton() || initialApplyBtn;
 
       // 3. Check for spinners inside apply button or options dialog
-      const btnHasSpinner = applyBtn ? (
-        applyBtn.querySelector('.fui-Spinner, .ms-Spinner, [role="progressbar"], svg.fui-Spinner') ||
-        applyBtn.getAttribute('aria-busy') === 'true'
-      ) : false;
+      const btnHasSpinner = applyBtn
+        ? applyBtn.querySelector('.fui-Spinner, .ms-Spinner, [role="progressbar"], svg.fui-Spinner') ||
+          applyBtn.getAttribute('aria-busy') === 'true'
+        : false;
 
-      const modalContainer = applyBtn?.closest('[role="dialog"], .ms-Modal, #meetingOptionsHeader') ||
-                             document.getElementById('meetingOptionsHeader')?.parentElement;
+      const modalContainer =
+        applyBtn?.closest('[role="dialog"], .ms-Modal, #meetingOptionsHeader') ||
+        document.getElementById('meetingOptionsHeader')?.parentElement;
       const modalBusy = isContainerBusy(modalContainer);
 
       const btnIsDisabled = isApplyButtonDisabled(applyBtn);
@@ -497,7 +543,7 @@
 
   // --- Clear Visual Highlights from Calendar Elements ---
   function clearAllHighlights() {
-    document.querySelectorAll('.twc-highlight-active, .twc-highlight-done').forEach(el => {
+    document.querySelectorAll('.twc-highlight-active, .twc-highlight-done').forEach((el) => {
       el.classList.remove('twc-highlight-active', 'twc-highlight-done');
     });
   }
@@ -508,8 +554,15 @@
     const unwantedMenu = document.querySelector('.ms-ContextualMenu, [role="menu"]');
     if (unwantedMenu && isElementVisible(unwantedMenu)) {
       const text = (unwantedMenu.textContent || '').trim();
-      if (text.includes('مجموعة تقويمات') || text.includes('ترتيب حسب الاسم') || text.includes('إضافة مجلد') || text.includes('تحريك لأعلى')) {
-        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true }));
+      if (
+        text.includes('مجموعة تقويمات') ||
+        text.includes('ترتيب حسب الاسم') ||
+        text.includes('إضافة مجلد') ||
+        text.includes('تحريك لأعلى')
+      ) {
+        document.dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true }),
+        );
         return null;
       }
     }
@@ -517,17 +570,24 @@
     const menu = document.querySelector('[role="menu"], .fui-MenuPopover, .ms-ContextualMenu');
     if (!menu) return null;
 
-    const items = Array.from(menu.querySelectorAll('[role="menuitem"], .fui-MenuItem, button')).filter(isElementVisible);
+    const items = Array.from(menu.querySelectorAll('[role="menuitem"], .fui-MenuItem, button')).filter(
+      isElementVisible,
+    );
     if (items.length === 0) return null;
 
     // 1. Match single occurrence keywords across languages
-    const occRegex = /(?:هذا الحدث|تحرير هذا الحدث|المثيل|فردي|just this|this occurrence|this event|cette occurrence|cet événement|dieses ereignis|solo questo|esta repetición|só esta|bu etkinlik|этот сеанс|仅此|このイベント)/i;
-    const matched = items.find(el => occRegex.test(el.textContent || '') || occRegex.test(el.getAttribute('aria-label') || ''));
+    const occRegex =
+      /(?:هذا الحدث|تحرير هذا الحدث|المثيل|فردي|just this|this occurrence|this event|cette occurrence|cet événement|dieses ereignis|solo questo|esta repetición|só esta|bu etkinlik|этот сеанс|仅此|このイベント)/i;
+    const matched = items.find(
+      (el) => occRegex.test(el.textContent || '') || occRegex.test(el.getAttribute('aria-label') || ''),
+    );
     if (matched) return matched;
 
     // 2. Only if the menu explicitly contains a series option ("سلسلة" / "series"), then items[0] is the occurrence
     const seriesRegex = /(?:سلسلة|series|série|serie|dizi|сери|系列|シリーズ)/i;
-    const hasSeriesOption = items.some(el => seriesRegex.test(el.textContent || '') || seriesRegex.test(el.getAttribute('aria-label') || ''));
+    const hasSeriesOption = items.some(
+      (el) => seriesRegex.test(el.textContent || '') || seriesRegex.test(el.getAttribute('aria-label') || ''),
+    );
     if (hasSeriesOption) {
       return items[0];
     }
@@ -543,9 +603,13 @@
       await closeModalSafely();
 
       // Dismiss lingering peek callouts, contextual menus, or popovers
-      const lingering = document.querySelector('.ms-Callout, [data-app-section="CalendarItemPeek"], .ms-ContextualMenu, [role="menu"]');
+      const lingering = document.querySelector(
+        '.ms-Callout, [data-app-section="CalendarItemPeek"], .ms-ContextualMenu, [role="menu"]',
+      );
       if (lingering && isElementVisible(lingering)) {
-        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true }));
+        document.dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true }),
+        );
         await sleep(150);
       }
     } catch (e) {}
@@ -618,13 +682,16 @@
 
     // 1. Find the PARTICIPATION tab button
     // value="PARTICIPATION" is a fixed internal constant in Microsoft Teams React across all languages
-    let partTab = document.querySelector('button[value="PARTICIPATION"], [role="tab"][value="PARTICIPATION"]');
+    let partTab = document.querySelector(
+      'button[value="PARTICIPATION"], [role="tab"][value="PARTICIPATION"]',
+    );
     if (!partTab) {
       const tablist = document.querySelector('[role="tablist"], .fui-TabList');
       if (tablist) {
         const tabs = Array.from(tablist.querySelectorAll('[role="tab"], .fui-Tab, button'));
-        const partRegex = /(?:PARTICIPATION|المشاركة|participación|teilnahme|partecipazione|participação|katılım|участие|参与|参加)/i;
-        partTab = tabs.find(el => {
+        const partRegex =
+          /(?:PARTICIPATION|المشاركة|participación|teilnahme|partecipazione|participação|katılım|участие|参与|参加)/i;
+        partTab = tabs.find((el) => {
           const val = (el.getAttribute('value') || '').toUpperCase();
           const txt = (el.textContent || '').trim();
           return val === 'PARTICIPATION' || partRegex.test(txt);
@@ -648,12 +715,18 @@
     }
 
     // 2. Wait adaptively for the participation controls / section to be present in DOM
-    const partSection = await waitUntilReady(() => {
-      return document.getElementById('PARTICIPATION') ||
-             document.getElementById('AttendeeRestrictions') ||
-             document.getElementById('AttendeeRestrictions_DisableAudio') ||
-             document.querySelector('[data-tid="AttendeeRestrictions_DisableAudio"]');
-    }, 5000, 60);
+    const partSection = await waitUntilReady(
+      () => {
+        return (
+          document.getElementById('PARTICIPATION') ||
+          document.getElementById('AttendeeRestrictions') ||
+          document.getElementById('AttendeeRestrictions_DisableAudio') ||
+          document.querySelector('[data-tid="AttendeeRestrictions_DisableAudio"]')
+        );
+      },
+      5000,
+      60,
+    );
 
     if (partSection) {
       try {
@@ -669,7 +742,8 @@
         const overflowY = style.overflowY;
         if (overflowY === 'auto' || overflowY === 'scroll') {
           try {
-            const targetTop = partSection.getBoundingClientRect().top - parent.getBoundingClientRect().top + parent.scrollTop;
+            const targetTop =
+              partSection.getBoundingClientRect().top - parent.getBoundingClientRect().top + parent.scrollTop;
             parent.scrollTo({ top: Math.max(0, targetTop - 20), behavior: 'smooth' });
           } catch (e) {}
           break;
@@ -735,7 +809,9 @@
 
     if (!editBtn) {
       logMessage(`🔄 محاولة الفتح بالنقر المزدوج على الحصة...`);
-      highlightTarget.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, cancelable: true, view: window }));
+      highlightTarget.dispatchEvent(
+        new MouseEvent('dblclick', { bubbles: true, cancelable: true, view: window }),
+      );
     } else {
       await sleep(100);
       simulateClick(editBtn);
@@ -799,11 +875,12 @@
     while (Date.now() - startWaitPanel < 12000) {
       if (state.shouldStop) return;
 
-      optionsPanel = document.getElementById('meetingOptionsHeader') ||
-                     document.querySelector('button[value="PARTICIPATION"]') ||
-                     document.getElementById('AttendeeRestrictions') ||
-                     document.getElementById('AttendeeRestrictions_DisableAudio') ||
-                     document.querySelector('div[id="PARTICIPATION"]');
+      optionsPanel =
+        document.getElementById('meetingOptionsHeader') ||
+        document.querySelector('button[value="PARTICIPATION"]') ||
+        document.getElementById('AttendeeRestrictions') ||
+        document.getElementById('AttendeeRestrictions_DisableAudio') ||
+        document.querySelector('div[id="PARTICIPATION"]');
       if (optionsPanel && isElementVisible(optionsPanel)) {
         break;
       }
@@ -837,13 +914,21 @@
 
     // A. Microphone
     if (state.settings.disableMic) {
-      const micInput = await waitUntilReady(() => {
-        return document.getElementById('AttendeeRestrictions_DisableAudio') ||
-               document.querySelector('[data-tid="AttendeeRestrictions_DisableAudio"]');
-      }, 3000, 50);
+      const micInput = await waitUntilReady(
+        () => {
+          return (
+            document.getElementById('AttendeeRestrictions_DisableAudio') ||
+            document.querySelector('[data-tid="AttendeeRestrictions_DisableAudio"]')
+          );
+        },
+        3000,
+        50,
+      );
 
       if (micInput) {
-        try { micInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+        try {
+          micInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (e) {}
       }
       const toggled = await toggleSwitchToOff(micInput, 'الميكروفون');
       if (toggled) changedCount++;
@@ -851,13 +936,21 @@
 
     // B. Camera
     if (state.settings.disableCamera) {
-      const camInput = await waitUntilReady(() => {
-        return document.getElementById('AttendeeRestrictions_DisableVideo') ||
-               document.querySelector('[data-tid="AttendeeRestrictions_DisableVideo"]');
-      }, 2000, 50);
+      const camInput = await waitUntilReady(
+        () => {
+          return (
+            document.getElementById('AttendeeRestrictions_DisableVideo') ||
+            document.querySelector('[data-tid="AttendeeRestrictions_DisableVideo"]')
+          );
+        },
+        2000,
+        50,
+      );
 
       if (camInput) {
-        try { camInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+        try {
+          camInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (e) {}
       }
       const toggled = await toggleSwitchToOff(camInput, 'الكاميرا');
       if (toggled) changedCount++;
@@ -865,13 +958,21 @@
 
     // C. Reactions
     if (state.settings.disableReactions) {
-      const reactionsInput = await waitUntilReady(() => {
-        return document.getElementById('AllowTeamsMeetingReactions') ||
-               document.querySelector('[data-tid="AllowTeamsMeetingReactions"]');
-      }, 2000, 50);
+      const reactionsInput = await waitUntilReady(
+        () => {
+          return (
+            document.getElementById('AllowTeamsMeetingReactions') ||
+            document.querySelector('[data-tid="AllowTeamsMeetingReactions"]')
+          );
+        },
+        2000,
+        50,
+      );
 
       if (reactionsInput) {
-        try { reactionsInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+        try {
+          reactionsInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (e) {}
       }
       const toggled = await toggleSwitchToOff(reactionsInput, 'التفاعلات');
       if (toggled) changedCount++;
@@ -879,32 +980,51 @@
 
     // D. Meeting Chat
     if (state.settings.disableChat) {
-      const chatBtn = await waitUntilReady(() => {
-        return document.getElementById('AllowMeetingChat') ||
-               document.querySelector('[data-tid="AllowMeetingChat"]');
-      }, 2000, 50);
+      const chatBtn = await waitUntilReady(
+        () => {
+          return (
+            document.getElementById('AllowMeetingChat') ||
+            document.querySelector('[data-tid="AllowMeetingChat"]')
+          );
+        },
+        2000,
+        50,
+      );
 
       if (chatBtn) {
-        try { chatBtn.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+        try {
+          chatBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (e) {}
         const currentVal = (chatBtn.getAttribute('value') || chatBtn.textContent || '').trim();
         const currentCid = chatBtn.getAttribute('data-cid') || '';
         const enabledRegex = /(?:Enabled|تشغيل|activé|aktiviert|activado|abilitato|etkin|включ|已启用|有効)/i;
-        const disabledRegex = /(?:Disabled|Off|إيقاف|معطّل|désactivé|deaktiviert|desactivado|disattivato|kapalı|отключ|已禁用|無効)/i;
-        
-        if (currentCid === 'Enabled' || enabledRegex.test(currentVal) || (!disabledRegex.test(currentVal) && currentCid !== 'Disabled')) {
+        const disabledRegex =
+          /(?:Disabled|Off|إيقاف|معطّل|désactivé|deaktiviert|desactivado|disattivato|kapalı|отключ|已禁用|無効)/i;
+
+        if (
+          currentCid === 'Enabled' ||
+          enabledRegex.test(currentVal) ||
+          (!disabledRegex.test(currentVal) && currentCid !== 'Disabled')
+        ) {
           logMessage(`💬 فتح قائمة الدردشة...`);
           simulateClick(chatBtn);
 
           // Fast poll for the disabled option
-          const optionEl = await waitUntilReady(() => {
-            const options = Array.from(document.querySelectorAll('[role="option"], .fui-Option, .fui-Dropdown__listbox div'));
-            return options.find(opt => {
-              const text = (opt.textContent || '').trim();
-              const cid = opt.getAttribute('data-cid') || '';
-              const tid = opt.getAttribute('data-tid') || '';
-              return cid === 'Disabled' || tid.includes('Disabled') || disabledRegex.test(text);
-            });
-          }, 3000, 50);
+          const optionEl = await waitUntilReady(
+            () => {
+              const options = Array.from(
+                document.querySelectorAll('[role="option"], .fui-Option, .fui-Dropdown__listbox div'),
+              );
+              return options.find((opt) => {
+                const text = (opt.textContent || '').trim();
+                const cid = opt.getAttribute('data-cid') || '';
+                const tid = opt.getAttribute('data-tid') || '';
+                return cid === 'Disabled' || tid.includes('Disabled') || disabledRegex.test(text);
+              });
+            },
+            3000,
+            50,
+          );
 
           if (optionEl) {
             simulateClick(optionEl);
@@ -928,8 +1048,13 @@
     while (Date.now() - startWaitApply < 4000) {
       applyBtn = findApplyButton();
       if (applyBtn) {
-        try { applyBtn.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
-        const isDisabled = applyBtn.disabled || applyBtn.getAttribute('aria-disabled') === 'true' || applyBtn.hasAttribute('disabled');
+        try {
+          applyBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (e) {}
+        const isDisabled =
+          applyBtn.disabled ||
+          applyBtn.getAttribute('aria-disabled') === 'true' ||
+          applyBtn.hasAttribute('disabled');
         if (!isDisabled) break;
       }
       await sleep(60);
@@ -937,7 +1062,9 @@
 
     applyBtn = findApplyButton();
     if (applyBtn) {
-      try { applyBtn.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      try {
+        applyBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (e) {}
       const isDisabled = isApplyButtonDisabled(applyBtn);
       if (!isDisabled || changedCount > 0) {
         logMessage(`💾 حفظ الإعدادات عبر زر "تطبيق"...`);
@@ -945,7 +1072,7 @@
         simulateClick(applyBtn);
 
         logMessage(`✅ تم الضغط على زر "تطبيق" بنجاح.`);
-        
+
         // Wait intelligently and guarantee save is 100% complete in background
         await waitForSaveToComplete(applyBtn);
         updateSessionStatus(session.id, 'done', t('statusDone', 'تم الحفظ والتطبيق ✓'));
@@ -1040,7 +1167,12 @@
 
     state.sessions = findCalendarSessions();
     if (state.sessions.length === 0) {
-      alert(t('noSessionsAlert', 'لم يتم العثور على أي حصص في التقويم الحالي!\nتأكد من ضبط عرض التقويم على "الأسبوع" (Week View).'));
+      alert(
+        t(
+          'noSessionsAlert',
+          'لم يتم العثور على أي حصص في التقويم الحالي!\nتأكد من ضبط عرض التقويم على "الأسبوع" (Week View).',
+        ),
+      );
       return;
     }
 
@@ -1049,7 +1181,11 @@
     state.shouldStop = false;
     state.currentIndex = 0;
     renderWidget();
-    logMessage(t('logStarting', `🚀 بدء الضبط الذكي السريع لـ ${state.sessions.length} حصة في الأسبوع...`, [String(state.sessions.length)]));
+    logMessage(
+      t('logStarting', `🚀 بدء الضبط الذكي السريع لـ ${state.sessions.length} حصة في الأسبوع...`, [
+        String(state.sessions.length),
+      ]),
+    );
 
     let successCount = 0;
     let skipCount = 0;
@@ -1092,7 +1228,11 @@
     state.isRunning = false;
     renderWidget();
 
-    const summary = t('logCompleted', `🎉 اكتملت المعالجة الذكية السريعة!\n- تم حفظها وتطبيقها: ${successCount}\n- مضبوطة مسبقاً: ${skipCount}\n- الأخطاء: ${errorCount}`, [String(successCount), String(skipCount), String(errorCount)]);
+    const summary = t(
+      'logCompleted',
+      `🎉 اكتملت المعالجة الذكية السريعة!\n- تم حفظها وتطبيقها: ${successCount}\n- مضبوطة مسبقاً: ${skipCount}\n- الأخطاء: ${errorCount}`,
+      [String(successCount), String(skipCount), String(errorCount)],
+    );
     logMessage(summary);
 
     // إزالة اللون الأخضر عن جميع الحصص بعد الانتهاء التام
@@ -1102,7 +1242,7 @@
   }
 
   function updateSessionStatus(sessionId, status, text) {
-    const s = state.sessions.find(item => item.id === sessionId);
+    const s = state.sessions.find((item) => item.id === sessionId);
     if (s) {
       s.status = status;
       s.statusText = text;
@@ -1112,8 +1252,13 @@
 
   function logMessage(msg) {
     const teamsLang = detectTeamsLanguage();
-    const timeLocale = teamsLang === 'ar' ? 'ar-SA' : (teamsLang === 'en' ? 'en-US' : teamsLang);
-    const time = new Date().toLocaleTimeString(timeLocale, { hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const timeLocale = teamsLang === 'ar' ? 'ar-SA' : teamsLang === 'en' ? 'en-US' : teamsLang;
+    const time = new Date().toLocaleTimeString(timeLocale, {
+      hour12: true,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    });
     state.logs.unshift({ time, msg });
     if (state.logs.length > 80) state.logs.pop();
     renderLiveLog();
@@ -1155,7 +1300,9 @@
       document.documentElement.getAttribute('lang') ||
       document.body?.getAttribute('lang') ||
       ''
-    ).toLowerCase().trim();
+    )
+      .toLowerCase()
+      .trim();
 
     if (htmlLang) {
       if (htmlLang.startsWith('ar')) return 'ar';
@@ -1215,7 +1362,11 @@
 
   function getTeamsDir(lang) {
     if (lang === 'ar' || lang === 'ur') return 'rtl';
-    const domDir = (document.documentElement.getAttribute('dir') || document.body?.getAttribute('dir') || '').toLowerCase();
+    const domDir = (
+      document.documentElement.getAttribute('dir') ||
+      document.body?.getAttribute('dir') ||
+      ''
+    ).toLowerCase();
     if (domDir === 'rtl' || domDir === 'ltr') return domDir;
     return 'ltr';
   }
@@ -1223,11 +1374,12 @@
   // --- Localization helper (Driven by Teams In-Page Language) ---
   function t(key, defaultVal, subs) {
     const lang = detectTeamsLanguage();
-    let dict = (typeof self !== 'undefined' && self.TWC_I18N && self.TWC_I18N[lang]) || 
-               (typeof window !== 'undefined' && window.TWC_I18N && window.TWC_I18N[lang]);
-    
+    let dict =
+      (typeof self !== 'undefined' && self.TWC_I18N && self.TWC_I18N[lang]) ||
+      (typeof window !== 'undefined' && window.TWC_I18N && window.TWC_I18N[lang]);
+
     if (!dict) {
-      const fallbackLang = (lang === 'ar' ? 'ar' : 'en');
+      const fallbackLang = lang === 'ar' ? 'ar' : 'en';
       dict = (typeof self !== 'undefined' && self.TWC_I18N && self.TWC_I18N[fallbackLang]) || {};
     }
 
@@ -1240,7 +1392,7 @@
       } catch (e) {}
     }
 
-    if (!msg) msg = (defaultVal !== undefined ? defaultVal : key);
+    if (!msg) msg = defaultVal !== undefined ? defaultVal : key;
 
     if (subs && Array.isArray(subs)) {
       subs.forEach((val, idx) => {
@@ -1283,7 +1435,8 @@
     } else {
       widgetContainer = document.getElementById('twc-floating-widget');
       widgetContainer.dir = teamsDir;
-      widgetContainer.className = widgetContainer.className.replace(/\btwc-(rtl|ltr)\b/g, '') + ` twc-${teamsDir}`;
+      widgetContainer.className =
+        widgetContainer.className.replace(/\btwc-(rtl|ltr)\b/g, '') + ` twc-${teamsDir}`;
       widgetContainer.setAttribute('data-teams-lang', teamsLang);
     }
 
@@ -1296,7 +1449,8 @@
     const teamsLang = detectTeamsLanguage();
     const teamsDir = getTeamsDir(teamsLang);
     widgetContainer.dir = teamsDir;
-    widgetContainer.className = (state.widgetCollapsed ? 'twc-widget twc-collapsed ' : 'twc-widget twc-expanded ') + `twc-${teamsDir}`;
+    widgetContainer.className =
+      (state.widgetCollapsed ? 'twc-widget twc-collapsed ' : 'twc-widget twc-expanded ') + `twc-${teamsDir}`;
     widgetContainer.setAttribute('data-teams-lang', teamsLang);
 
     const sessionCount = state.sessions.length || findCalendarSessions().length;
@@ -1377,18 +1531,22 @@
         </div>
 
         <div class="twc-actions-row">
-          ${!state.isRunning ? `
+          ${
+            !state.isRunning
+              ? `
             <button id="twc-start-btn" class="twc-btn twc-btn-primary">
               ${escapeHtml(startText)}
             </button>
-          ` : `
+          `
+              : `
             <button id="twc-pause-btn" class="twc-btn twc-btn-warning">
               ${escapeHtml(pauseText)}
             </button>
             <button id="twc-stop-btn" class="twc-btn twc-btn-danger">
               ${escapeHtml(stopText)}
             </button>
-          `}
+          `
+          }
         </div>
 
         <div class="twc-progress-box" style="${state.isRunning || state.sessions.length > 0 ? '' : 'display:none;'}">
@@ -1432,7 +1590,11 @@
     document.getElementById('twc-refresh-btn')?.addEventListener('click', () => {
       clearAllHighlights();
       state.sessions = findCalendarSessions();
-      logMessage(t('logRescanned', `🔄 تم فحص التقويم: تم العثور على ${state.sessions.length} حصة.`, [String(state.sessions.length)]));
+      logMessage(
+        t('logRescanned', `🔄 تم فحص التقويم: تم العثور على ${state.sessions.length} حصة.`, [
+          String(state.sessions.length),
+        ]),
+      );
       renderWidget();
     });
 
@@ -1503,7 +1665,10 @@
       if (current >= total && total > 0) {
         textEl.textContent = t('completedCount', `تم الانتهاء (${total}/${total})`, [String(total)]);
       } else {
-        textEl.textContent = t('processingSession', `جاري المعالجة: الحصة ${current + 1} من ${total}`, [String(current + 1), String(total)]);
+        textEl.textContent = t('processingSession', `جاري المعالجة: الحصة ${current + 1} من ${total}`, [
+          String(current + 1),
+          String(total),
+        ]);
       }
     }
   }
@@ -1511,12 +1676,16 @@
   function renderLiveLog() {
     const container = document.getElementById('twc-log-container');
     if (!container) return;
-    container.innerHTML = state.logs.map(item => `
+    container.innerHTML = state.logs
+      .map(
+        (item) => `
       <div class="twc-log-item">
         <span class="twc-log-time">${item.time}</span>
         <span class="twc-log-msg">${escapeHtml(item.msg)}</span>
       </div>
-    `).join('');
+    `,
+      )
+      .join('');
   }
 
   function renderLogTable() {
@@ -1528,24 +1697,25 @@
       return;
     }
 
-    container.innerHTML = state.sessions.map((s, idx) => {
-      let badgeClass = 'badge-pending';
-      let statusText = s.statusText || t('statusPending', 'في الانتظار');
-      if (s.status === 'processing') badgeClass = 'badge-processing';
-      if (s.status === 'done') {
-        badgeClass = 'badge-done';
-        statusText = t('statusDone', 'تم الحفظ والتطبيق ✓');
-      }
-      if (s.status === 'skipped') {
-        badgeClass = 'badge-skipped';
-        statusText = t('statusSkipped', 'مضبوطة مسبقاً');
-      }
-      if (s.status === 'error') {
-        badgeClass = 'badge-error';
-        statusText = `${t('statusFailed', 'فشل')}: ${s.statusText || ''}`;
-      }
+    container.innerHTML = state.sessions
+      .map((s, idx) => {
+        let badgeClass = 'badge-pending';
+        let statusText = s.statusText || t('statusPending', 'في الانتظار');
+        if (s.status === 'processing') badgeClass = 'badge-processing';
+        if (s.status === 'done') {
+          badgeClass = 'badge-done';
+          statusText = t('statusDone', 'تم الحفظ والتطبيق ✓');
+        }
+        if (s.status === 'skipped') {
+          badgeClass = 'badge-skipped';
+          statusText = t('statusSkipped', 'مضبوطة مسبقاً');
+        }
+        if (s.status === 'error') {
+          badgeClass = 'badge-error';
+          statusText = `${t('statusFailed', 'فشل')}: ${s.statusText || ''}`;
+        }
 
-      return `
+        return `
         <div class="twc-session-row">
           <span class="twc-session-num">${idx + 1}</span>
           <div class="twc-session-details">
@@ -1555,7 +1725,8 @@
           <span class="twc-badge ${badgeClass}">${escapeHtml(statusText)}</span>
         </div>
       `;
-    }).join('');
+      })
+      .join('');
   }
 
   function escapeHtml(str) {
@@ -1582,7 +1753,7 @@
         logs: state.logs.slice(0, 10),
         hasCal: sessions.length > 0,
         teamsLanguage: teamsLang,
-        teamsDir: teamsDir
+        teamsDir: teamsDir,
       });
       return true;
     } else if (request.action === 'START_AUTOMATION') {
@@ -1612,7 +1783,9 @@
         lastFoundCount = sessions.length;
         state.sessions = sessions;
         ensureWidget();
-        logMessage(t('logDetected', `✓ تم اكتشاف ${sessions.length} حصة في التقويم.`, [String(sessions.length)]));
+        logMessage(
+          t('logDetected', `✓ تم اكتشاف ${sessions.length} حصة في التقويم.`, [String(sessions.length)]),
+        );
       }
     } else {
       const existing = document.getElementById('twc-floating-widget');
@@ -1638,5 +1811,4 @@
 
   setInterval(scanAndInit, 2000);
   setTimeout(scanAndInit, 1500);
-
 })();

@@ -9,15 +9,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   function applyLanguage(lang) {
     if (!lang) lang = 'ar';
     currentLang = lang;
-    currentDict = (typeof TWC_I18N !== 'undefined' && TWC_I18N[lang]) ||
-                  (typeof TWC_I18N !== 'undefined' && TWC_I18N['ar']) ||
-                  {};
+    currentDict =
+      (typeof TWC_I18N !== 'undefined' && TWC_I18N[lang]) ||
+      (typeof TWC_I18N !== 'undefined' && TWC_I18N['ar']) ||
+      {};
 
     const isRtl = ['ar', 'ur', 'fa', 'he'].includes(lang.split('-')[0].toLowerCase());
     document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
     document.documentElement.lang = lang;
 
-    document.querySelectorAll('[data-i18n]').forEach(el => {
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       let msg = currentDict[key];
       if (!msg && chrome.i18n?.getMessage) {
@@ -77,28 +78,40 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (chrome.runtime.lastError || !response) {
           // Probe Teams page directly for language if content script isn't answering yet
           try {
-            chrome.scripting?.executeScript({
-              target: { tabId: tab.id },
-              func: () => {
-                const l = (document.documentElement.getAttribute('lang') || document.body?.getAttribute('lang') || '').toLowerCase();
-                const d = (document.documentElement.getAttribute('dir') || document.body?.getAttribute('dir') || '').toLowerCase();
-                if (l.startsWith('ar')) return 'ar';
-                if (l.startsWith('en')) return 'en';
-                if (l.startsWith('fr')) return 'fr';
-                if (l.startsWith('es')) return 'es';
-                if (l.startsWith('de')) return 'de';
-                if (l.startsWith('tr')) return 'tr';
-                if (d === 'rtl') return 'ar';
-                return d === 'ltr' ? 'en' : 'ar';
-              }
-            }, (results) => {
-              if (results && results[0] && results[0].result) {
-                applyLanguage(results[0].result);
-              }
-            });
-          } catch(e) {}
+            chrome.scripting?.executeScript(
+              {
+                target: { tabId: tab.id },
+                func: () => {
+                  const l = (
+                    document.documentElement.getAttribute('lang') ||
+                    document.body?.getAttribute('lang') ||
+                    ''
+                  ).toLowerCase();
+                  const d = (
+                    document.documentElement.getAttribute('dir') ||
+                    document.body?.getAttribute('dir') ||
+                    ''
+                  ).toLowerCase();
+                  if (l.startsWith('ar')) return 'ar';
+                  if (l.startsWith('en')) return 'en';
+                  if (l.startsWith('fr')) return 'fr';
+                  if (l.startsWith('es')) return 'es';
+                  if (l.startsWith('de')) return 'de';
+                  if (l.startsWith('tr')) return 'tr';
+                  if (d === 'rtl') return 'ar';
+                  return d === 'ltr' ? 'en' : 'ar';
+                },
+              },
+              (results) => {
+                if (results && results[0] && results[0].result) {
+                  applyLanguage(results[0].result);
+                }
+              },
+            );
+          } catch (e) {}
 
-          countBadge.textContent = currentDict['needsReload'] || chrome.i18n?.getMessage('needsReload') || 'Reload Required';
+          countBadge.textContent =
+            currentDict['needsReload'] || chrome.i18n?.getMessage('needsReload') || 'Reload Required';
           countBadge.style.background = '#d88100';
           if (reloadBanner) reloadBanner.style.display = 'block';
           return;
@@ -112,11 +125,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         if (response.sessionCount > 0) {
-          const tmpl = currentDict['detectedCount'] || chrome.i18n?.getMessage('detectedCount') || '$COUNT$ sessions detected';
+          const tmpl =
+            currentDict['detectedCount'] ||
+            chrome.i18n?.getMessage('detectedCount') ||
+            '$COUNT$ sessions detected';
           countBadge.textContent = tmpl.replace(/\$1|\$COUNT\$/g, response.sessionCount);
           countBadge.style.background = '#107c10';
         } else {
-          countBadge.textContent = currentDict['noSessions'] || chrome.i18n?.getMessage('noSessions') || 'Open Calendar (Week view)';
+          countBadge.textContent =
+            currentDict['noSessions'] || chrome.i18n?.getMessage('noSessions') || 'Open Calendar (Week view)';
           countBadge.style.background = '#5b5fc7';
         }
 
@@ -137,7 +154,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       disableMic: micCheck.checked,
       disableCamera: camCheck.checked,
       disableChat: chatCheck.checked,
-      disableReactions: reactionsCheck.checked
+      disableReactions: reactionsCheck.checked,
     };
     chrome.storage?.local?.set({ twc_settings: settings });
     return settings;

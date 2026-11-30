@@ -1,3 +1,19 @@
+## الجديد
+
+- تصميم موحد جديد، بالعربية والإنجليزية، ويتبع الوضع الفاتح أو الداكن في جهازك.
+- اللوحة العائمة بنفس التصميم، واختيار اللغة من النافذة (12 لغة).
+- إصلاح: خطأ يوقف السجل مع البرتغالية والصينية.
+- إصلاح: المواقع غير المدعومة لم تعد تطلب تحديث صفحة تيمز.
+- خيارات النافذة واللوحة محفوظة ومتزامنة.
+
+## What's new
+
+- New shared design, in Arabic and English, following your light or dark system theme.
+- The floating panel shares the design; pick any of 12 languages in the popup.
+- Fixed: an error in the log with Portuguese and Chinese.
+- Fixed: unrelated sites no longer ask you to reload Teams.
+- Popup and panel options are saved and kept in step.
+
 ## التثبيت
 
 1. نزّل ملف zip من الأسفل وفك ضغطه في مجلد ثابت (لا تحذفه بعد التثبيت).

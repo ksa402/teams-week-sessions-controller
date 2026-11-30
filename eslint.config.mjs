@@ -9,7 +9,7 @@ export default [
     languageOptions: {
       ecmaVersion: 2023,
       sourceType: 'script',
-      globals: { ...globals.browser, ...globals.webextensions, TWC_I18N: 'readonly' },
+      globals: { ...globals.browser, ...globals.webextensions, UI: 'readonly', TWC_I18N: 'readonly' },
     },
     rules: {
       'no-unused-vars': ['warn', { args: 'none', caughtErrors: 'none' }],

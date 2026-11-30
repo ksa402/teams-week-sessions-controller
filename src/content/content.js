@@ -21,6 +21,7 @@
     },
     logs: [],
     widgetCollapsed: false,
+    language: null, // picked in the popup; otherwise the language Teams is shown in
   };
 
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -434,7 +435,7 @@
     const unsavedDialog = findUnsavedChangesDialog();
     if (!unsavedDialog) return false;
 
-    logMessage('🛡️ تنبيه "التغييرات غير محفوظة"! النقر فوراً على "متابعة التحرير"...');
+    logMessage('تنبيه "التغييرات غير محفوظة"! النقر فوراً على "متابعة التحرير"...');
     const buttons = Array.from(unsavedDialog.querySelectorAll('button'));
 
     // Target "Continue editing" / "متابعة التحرير"
@@ -467,7 +468,7 @@
 
   // --- Wait and Guarantee Save Completion before proceeding ---
   async function waitForSaveToComplete(initialApplyBtn, timeoutMs = 15000) {
-    logMessage('⏳ جاري حفظ الإعدادات في السيرفر وانتظار اكتمال التحميل...');
+    logMessage('جاري حفظ الإعدادات في السيرفر وانتظار اكتمال التحميل...');
     const startTime = Date.now();
 
     // Give Teams UI time to show spinner and initiate background network call
@@ -484,7 +485,7 @@
         await sleep(300);
         const curApply = findApplyButton();
         if (curApply && !isApplyButtonDisabled(curApply)) {
-          logMessage('🔄 إعادة الضغط على "تطبيق"...');
+          logMessage('إعادة الضغط على "تطبيق"...');
           simulateClick(curApply);
           await sleep(500);
           continue;
@@ -520,9 +521,9 @@
     }
 
     if (saveCompleted) {
-      logMessage('✅ تم تأكيد اكتمال الحفظ بنجاح.');
+      logMessage('تم تأكيد اكتمال الحفظ بنجاح.');
     } else {
-      logMessage('ℹ️ تم انتهاء مهلة فحص الحفظ، التحقق النهائي قبل الإغلاق...');
+      logMessage('تم انتهاء مهلة فحص الحفظ، التحقق النهائي قبل الإغلاق...');
     }
 
     // Safety settle time to ensure React state has completely synced
@@ -607,7 +608,7 @@
   // --- Robust Toggle Switch Helper for React Fluent UI ---
   async function toggleSwitchToOff(inputEl, labelName) {
     if (!inputEl) {
-      logMessage(`⚠️ لم يتم العثور على مفتاح ${labelName}`);
+      logMessage(`لم يتم العثور على مفتاح ${labelName}`);
       return false;
     }
 
@@ -617,7 +618,7 @@
       return false;
     }
 
-    logMessage(`🔄 إيقاف ${labelName}...`);
+    logMessage(`إيقاف ${labelName}...`);
 
     // 1. Click input directly
     simulateClick(inputEl);
@@ -660,14 +661,14 @@
       logMessage(`✓ تم إيقاف ${labelName}.`);
       return true;
     } else {
-      logMessage(`⚠️ تعذر تأكيد إيقاف ${labelName}.`);
+      logMessage(`تعذر تأكيد إيقاف ${labelName}.`);
       return false;
     }
   }
 
   // --- Navigate to Participation Tab & Section (100% Language-Agnostic) ---
   async function navigateToParticipation() {
-    logMessage('📑 الانتقال إلى تبويب وقسم "المشاركة"...');
+    logMessage('الانتقال إلى تبويب وقسم "المشاركة"...');
 
     // 1. Find the PARTICIPATION tab button
     // value="PARTICIPATION" is a fixed internal constant in Microsoft Teams React across all languages
@@ -692,7 +693,7 @@
     }
 
     if (partTab) {
-      logMessage('👆 النقر على تبويب "المشاركة"...');
+      logMessage('النقر على تبويب "المشاركة"...');
       simulateClick(partTab);
       const contentSpan = partTab.querySelector('.fui-Tab__content') || partTab.querySelector('span');
       if (contentSpan && contentSpan !== partTab) {
@@ -700,7 +701,7 @@
       }
       await sleep(250);
     } else {
-      logMessage('ℹ️ جاري التمرير المباشر لأسفل إلى قسم "المشاركة"...');
+      logMessage('جاري التمرير المباشر لأسفل إلى قسم "المشاركة"...');
     }
 
     // 2. Wait adaptively for the participation controls / section to be present in DOM
@@ -742,14 +743,14 @@
       await sleep(250);
       logMessage('✓ تم التمرير إلى قسم "المشاركة".');
     } else {
-      logMessage('⚠️ تعذر العثور على قسم "المشاركة" للتمرير إليه.');
+      logMessage('تعذر العثور على قسم "المشاركة" للتمرير إليه.');
     }
   }
 
   // --- Process Single Session (Intelligent Adaptive Execution) ---
   async function processSingleSession(session, index, total) {
     updateSessionStatus(session.id, 'processing', `جاري المعالجة... (${index + 1}/${total})`);
-    logMessage(`⚡ بدأ ضبط: "${session.title}" (${session.time || 'الحصة ' + (index + 1)})`);
+    logMessage(`بدأ ضبط: "${session.title}" (${session.time || 'الحصة ' + (index + 1)})`);
 
     // التأكد من نظافة التقويم وإغلاق أي نوافذ عالقة من الحصة السابقة
     await cleanupCalendarState();
@@ -767,7 +768,7 @@
     simulateClick(highlightTarget);
 
     // 2. Wait adaptively for Peek Callout and Edit button (100% language-agnostic)
-    logMessage(`🔍 بانتظار نافذة المعاينة وزر التحرير...`);
+    logMessage(`بانتظار نافذة المعاينة وزر التحرير...`);
     let editBtn = null;
     const startWaitEdit = Date.now();
     let reClickedTarget = false;
@@ -781,14 +782,14 @@
       // Check if recurring menu item already popped up!
       const rec = findRecurringMenuItem();
       if (rec) {
-        logMessage(`🔄 اختيار سريع للحدث: "${rec.textContent.trim()}"...`);
+        logMessage(`اختيار سريع للحدث: "${rec.textContent.trim()}"...`);
         simulateClick(rec);
         await sleep(250);
       }
 
       // Retry clicking the session if peek callout hasn't opened after 2.5s
       if (Date.now() - startWaitEdit > 2500 && !reClickedTarget) {
-        logMessage(`🔄 إعادة النقر على الحصة لتنشيطها...`);
+        logMessage(`إعادة النقر على الحصة لتنشيطها...`);
         simulateClick(highlightTarget);
         reClickedTarget = true;
       }
@@ -797,7 +798,7 @@
     }
 
     if (!editBtn) {
-      logMessage(`🔄 محاولة الفتح بالنقر المزدوج على الحصة...`);
+      logMessage(`محاولة الفتح بالنقر المزدوج على الحصة...`);
       highlightTarget.dispatchEvent(
         new MouseEvent('dblclick', { bubbles: true, cancelable: true, view: window }),
       );
@@ -808,7 +809,7 @@
     }
 
     // 3 & 4. Wait adaptively for Options ("الخيارات") button to appear & continuously handle recurring series prompt
-    logMessage(`🔍 بانتظار تحميل واجهة الحصة وزر "الخيارات"...`);
+    logMessage(`بانتظار تحميل واجهة الحصة وزر "الخيارات"...`);
 
     let optionsBtn = null;
     const startWaitOptions = Date.now();
@@ -820,7 +821,7 @@
       // فحص متواصل لقائمة الأحداث المتكررة (مثل "هذا الحدث" / "تحرير هذا الحدث")
       const recurringItem = findRecurringMenuItem();
       if (recurringItem) {
-        logMessage(`🔄 حدث متكرر: اختيار "${recurringItem.textContent.trim()}"...`);
+        logMessage(`حدث متكرر: اختيار "${recurringItem.textContent.trim()}"...`);
         simulateClick(recurringItem);
         await sleep(350);
       }
@@ -837,7 +838,7 @@
       if (Date.now() - startWaitOptions > 3500 && !reClickedEdit) {
         const stillPeekBtn = findEditButtonInPeek();
         if (stillPeekBtn && isElementVisible(stillPeekBtn)) {
-          logMessage(`🔄 إعادة محاولة النقر على زر التحرير...`);
+          logMessage(`إعادة محاولة النقر على زر التحرير...`);
           simulateClick(stillPeekBtn);
           reClickedEdit = true;
           await sleep(250);
@@ -878,7 +879,7 @@
       if (Date.now() - startWaitPanel > 3500 && !reClickedOptions) {
         const retryBtn = findOptionsButton();
         if (retryBtn && isElementVisible(retryBtn)) {
-          logMessage(`🔄 إعادة محاولة النقر على زر "الخيارات"...`);
+          logMessage(`إعادة محاولة النقر على زر "الخيارات"...`);
           simulateClick(retryBtn);
           reClickedOptions = true;
           await sleep(300);
@@ -995,7 +996,7 @@
           enabledRegex.test(currentVal) ||
           (!disabledRegex.test(currentVal) && currentCid !== 'Disabled')
         ) {
-          logMessage(`💬 فتح قائمة الدردشة...`);
+          logMessage(`فتح قائمة الدردشة...`);
           simulateClick(chatBtn);
 
           // Fast poll for the disabled option
@@ -1017,20 +1018,20 @@
 
           if (optionEl) {
             simulateClick(optionEl);
-            logMessage(`💬 تم إيقاف الدردشة.`);
+            logMessage(`تم إيقاف الدردشة.`);
             changedCount++;
             await sleep(150);
           } else {
             simulateClick(chatBtn); // close dropdown
           }
         } else {
-          logMessage(`💬 الدردشة متوقفة مسبقاً.`);
+          logMessage(`الدردشة متوقفة مسبقاً.`);
         }
       }
     }
 
     // 6. Fast Adaptive Wait for Apply ("تطبيق") Button to be enabled
-    logMessage(`🔍 بانتظار زر "تطبيق"...`);
+    logMessage(`بانتظار زر "تطبيق"...`);
 
     let applyBtn;
     const startWaitApply = Date.now();
@@ -1056,21 +1057,21 @@
       } catch (e) {}
       const isDisabled = isApplyButtonDisabled(applyBtn);
       if (!isDisabled || changedCount > 0) {
-        logMessage(`💾 حفظ الإعدادات عبر زر "تطبيق"...`);
+        logMessage(`حفظ الإعدادات عبر زر "تطبيق"...`);
         if (applyBtn.disabled) applyBtn.disabled = false;
         simulateClick(applyBtn);
 
-        logMessage(`✅ تم الضغط على زر "تطبيق" بنجاح.`);
+        logMessage(`تم الضغط على زر "تطبيق" بنجاح.`);
 
         // Wait intelligently and guarantee save is 100% complete in background
         await waitForSaveToComplete(applyBtn);
         updateSessionStatus(session.id, 'done', t('statusDone', 'تم الحفظ والتطبيق ✓'));
       } else {
-        logMessage(`ℹ️ ${t('statusSkipped', 'مضبوطة مسبقاً')}`);
+        logMessage(`${t('statusSkipped', 'مضبوطة مسبقاً')}`);
         updateSessionStatus(session.id, 'skipped', t('statusSkipped', 'مضبوطة مسبقاً'));
       }
     } else {
-      logMessage(`⚠️ لم يتم العثور على زر "تطبيق"!`);
+      logMessage(`لم يتم العثور على زر "تطبيق"!`);
     }
 
     // 7. Close Meeting Options Dialog & wait until gone
@@ -1107,7 +1108,7 @@
       if (handled) {
         const applyBtn = findApplyButton();
         if (applyBtn && !isApplyButtonDisabled(applyBtn)) {
-          logMessage('💾 استكمال الحفظ قبل الإغلاق...');
+          logMessage('استكمال الحفظ قبل الإغلاق...');
           simulateClick(applyBtn);
           await waitForSaveToComplete(applyBtn, 8000);
         }
@@ -1171,7 +1172,7 @@
     state.currentIndex = 0;
     renderWidget();
     logMessage(
-      t('logStarting', `🚀 بدء الضبط الذكي السريع لـ ${state.sessions.length} حصة في الأسبوع...`, [
+      t('logStarting', `بدء الضبط الذكي السريع لـ ${state.sessions.length} حصة في الأسبوع...`, [
         String(state.sessions.length),
       ]),
     );
@@ -1182,12 +1183,12 @@
 
     for (let i = 0; i < state.sessions.length; i++) {
       if (state.shouldStop) {
-        logMessage(t('logCancelled', '⏹️ تم إلغاء العملية بناءً على طلبك.'));
+        logMessage(t('logCancelled', 'تم إلغاء العملية بناءً على طلبك.'));
         break;
       }
 
       while (state.isPaused && !state.shouldStop) {
-        logMessage(t('logPaused', '⏸️ العملية متوقفة مؤقتاً...'));
+        logMessage(t('logPaused', 'العملية متوقفة مؤقتاً...'));
         await sleep(250);
       }
       if (state.shouldStop) break;
@@ -1203,7 +1204,7 @@
       } catch (err) {
         errorCount++;
         console.error(`Error processing session ${session.title}:`, err);
-        logMessage(`❌ ${session.title}: ${err.message}`);
+        logMessage(`${session.title}: ${err.message}`);
         updateSessionStatus(session.id, 'error', `${t('statusFailed', 'فشل')}: ${err.message}`);
         await closeOptionsSafely();
         await closeModalSafely();
@@ -1219,7 +1220,7 @@
 
     const summary = t(
       'logCompleted',
-      `🎉 اكتملت المعالجة الذكية السريعة!\n- تم حفظها وتطبيقها: ${successCount}\n- مضبوطة مسبقاً: ${skipCount}\n- الأخطاء: ${errorCount}`,
+      `اكتملت المعالجة الذكية السريعة!\n- تم حفظها وتطبيقها: ${successCount}\n- مضبوطة مسبقاً: ${skipCount}\n- الأخطاء: ${errorCount}`,
       [String(successCount), String(skipCount), String(errorCount)],
     );
     logMessage(summary);
@@ -1227,7 +1228,7 @@
     // إزالة اللون الأخضر عن جميع الحصص بعد الانتهاء التام
     await sleep(2000);
     clearAllHighlights();
-    logMessage(t('logHighlightsCleared', '✨ تم إزالة تمييز الألوان عن الحصص.'));
+    logMessage(t('logHighlightsCleared', 'تم إزالة تمييز الألوان عن الحصص.'));
   }
 
   function updateSessionStatus(sessionId, status, text) {
@@ -1241,7 +1242,8 @@
 
   function logMessage(msg) {
     const teamsLang = detectTeamsLanguage();
-    const timeLocale = teamsLang === 'ar' ? 'ar-SA' : teamsLang === 'en' ? 'en-US' : teamsLang;
+    const timeLocale =
+      teamsLang === 'ar' ? 'ar-SA' : teamsLang === 'en' ? 'en-US' : teamsLang.replace('_', '-');
     const time = new Date().toLocaleTimeString(timeLocale, {
       hour12: true,
       hour: '2-digit',
@@ -1255,6 +1257,7 @@
 
   // --- Teams In-Page Language Detection ---
   function detectTeamsLanguage() {
+    if (state.language && window.TWC_I18N?.[state.language]) return state.language;
     // 0. Check Teams config in head element (Teams injects localeCode e.g. "ar-sa", "en-us" here)
     try {
       const headConfig = document.head?.getAttribute('data-config');
@@ -1349,15 +1352,11 @@
     return 'en';
   }
 
-  function getTeamsDir(lang) {
-    if (lang === 'ar' || lang === 'ur') return 'rtl';
-    const domDir = (
-      document.documentElement.getAttribute('dir') ||
-      document.body?.getAttribute('dir') ||
-      ''
-    ).toLowerCase();
-    if (domDir === 'rtl' || domDir === 'ltr') return domDir;
-    return 'ltr';
+  const getTeamsDir = (lang) => (lang === 'ar' || lang === 'ur' ? 'rtl' : 'ltr');
+
+  function getPageSide(lang) {
+    const dir = (document.documentElement.dir || document.body?.dir || '').toLowerCase();
+    return `twc-${dir === 'rtl' || dir === 'ltr' ? dir : getTeamsDir(lang)}`;
   }
 
   // --- Localization helper (Driven by Teams In-Page Language) ---
@@ -1411,22 +1410,11 @@
       return;
     }
 
-    const teamsLang = detectTeamsLanguage();
-    const teamsDir = getTeamsDir(teamsLang);
-
-    if (!document.getElementById('twc-floating-widget')) {
+    widgetContainer = document.getElementById('twc-floating-widget');
+    if (!widgetContainer) {
       widgetContainer = document.createElement('div');
       widgetContainer.id = 'twc-floating-widget';
-      widgetContainer.className = `twc-widget twc-${teamsDir}`;
-      widgetContainer.dir = teamsDir;
-      widgetContainer.setAttribute('data-teams-lang', teamsLang);
       document.body.appendChild(widgetContainer);
-    } else {
-      widgetContainer = document.getElementById('twc-floating-widget');
-      widgetContainer.dir = teamsDir;
-      widgetContainer.className =
-        widgetContainer.className.replace(/\btwc-(rtl|ltr)\b/g, '') + ` twc-${teamsDir}`;
-      widgetContainer.setAttribute('data-teams-lang', teamsLang);
     }
 
     renderWidget();
@@ -1437,20 +1425,18 @@
 
     const teamsLang = detectTeamsLanguage();
     const teamsDir = getTeamsDir(teamsLang);
+    const side = getPageSide(teamsLang);
     widgetContainer.dir = teamsDir;
-    widgetContainer.className =
-      (state.widgetCollapsed ? 'twc-widget twc-collapsed ' : 'twc-widget twc-expanded ') + `twc-${teamsDir}`;
     widgetContainer.setAttribute('data-teams-lang', teamsLang);
 
     const sessionCount = state.sessions.length || findCalendarSessions().length;
 
     if (state.widgetCollapsed) {
-      widgetContainer.className = 'twc-widget twc-collapsed';
+      widgetContainer.className = `twc-widget twc-collapsed ${side}`;
       const pillTitle = t('widgetPillTitle', 'فتح لوحة تحكم حصص الأسبوع');
       const pillText = t('widgetPillText', `الضبط الذكي السريع (${sessionCount})`, [String(sessionCount)]);
       widgetContainer.innerHTML = `
         <div class="twc-pill" id="twc-expand-btn" title="${escapeHtml(pillTitle)}">
-          <span class="twc-pill-icon">⚡</span>
           <span class="twc-pill-text">${escapeHtml(pillText)}</span>
         </div>
       `;
@@ -1466,30 +1452,27 @@
     const refreshTitle = t('refreshBtn', 'إعادة فحص التقويم');
     const collapseTitle = t('collapseTitle', 'تصغير النافذة');
     const sectionTitle = t('disableSettings', 'خيارات التعطيل للحصص:');
-    const micText = t('mic', '🎤 كتم المايكروفون');
-    const camText = t('cam', '📷 إيقاف الكاميرا');
-    const chatText = t('chat', '💬 إيقاف الدردشة');
-    const reactText = t('reactions', '👍 إيقاف التفاعلات');
-    const speedModeText = t('speedMode', '⚡ وضع تكيفي فائق السرعة');
-    const speedDescText = t('speedDesc', 'ينتقل فور انتهاء التحميل وظهور العناصر');
-    const startText = t('startBtn', '🚀 ابدأ الضبط الذكي السريع للأسبوع');
-    const pauseText = state.isPaused ? t('resumeBtn', '▶️ استئناف') : t('pauseBtn', '⏸️ إيقاف مؤقت');
-    const stopText = t('stopBtn', '⏹️ إلغاء العملية');
+    const micText = t('mic', 'كتم المايكروفون');
+    const camText = t('cam', 'إيقاف الكاميرا');
+    const chatText = t('chat', 'إيقاف الدردشة');
+    const reactText = t('reactions', 'إيقاف التفاعلات');
+    const startText = t('startBtn', 'ابدأ الضبط الذكي السريع للأسبوع');
+    const pauseText = state.isPaused ? t('resumeBtn', 'استئناف') : t('pauseBtn', 'إيقاف مؤقت');
+    const stopText = t('stopBtn', 'إلغاء العملية');
     const readyText = t('statusReady', 'جاهز للبدء');
     const tabLogsText = t('tabLiveLog', 'السجل المباشر');
     const tabSessionsText = `${t('tabSessionsList', 'قائمة الحصص')} (${sessionCount})`;
 
-    widgetContainer.className = 'twc-widget twc-expanded';
+    widgetContainer.className = `twc-widget twc-expanded ${side}`;
     widgetContainer.innerHTML = `
       <div class="twc-header">
         <div class="twc-title">
-          <span class="twc-icon">⚡</span>
           <span>${escapeHtml(titleText)}</span>
           <span class="twc-count-badge">${escapeHtml(badgeText)}</span>
         </div>
         <div class="twc-header-actions">
-          <button id="twc-refresh-btn" class="twc-btn-icon" title="${escapeHtml(refreshTitle)}">🔄</button>
-          <button id="twc-collapse-btn" class="twc-btn-icon" title="${escapeHtml(collapseTitle)}">🗕</button>
+          <button id="twc-refresh-btn" class="twc-btn-icon" title="${escapeHtml(refreshTitle)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button>
+          <button id="twc-collapse-btn" class="twc-btn-icon" title="${escapeHtml(collapseTitle)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
         </div>
       </div>
 
@@ -1512,11 +1495,6 @@
             <input type="checkbox" id="twc-set-reactions" ${state.settings.disableReactions ? 'checked' : ''} ${state.isRunning ? 'disabled' : ''}>
             <span>${escapeHtml(reactText)}</span>
           </label>
-        </div>
-
-        <div class="twc-speed-badge-bar">
-          <span class="twc-smart-tag">${escapeHtml(speedModeText)}</span>
-          <span class="twc-smart-desc">${escapeHtml(speedDescText)}</span>
         </div>
 
         <div class="twc-actions-row">
@@ -1558,8 +1536,7 @@
 
         <div class="twc-footer">
           <a href="https://buymeacoffee.com/ksa402" target="_blank" rel="noopener noreferrer" class="twc-coffee-link" id="twc-coffee-btn">
-            <span class="twc-coffee-icon">☕</span>
-            <span>${escapeHtml(t('buyMeACoffee', 'ادعمني بقهوة ☕'))}</span>
+            <span>${escapeHtml(t('buyMeACoffee', 'ادعمني بقهوة '))}</span>
           </a>
         </div>
       </div>
@@ -1569,6 +1546,8 @@
     renderLiveLog();
     renderLogTable();
   }
+
+  const saveSettings = () => chrome.storage?.local.set({ twc_settings: { ...state.settings } });
 
   function bindWidgetEvents() {
     document.getElementById('twc-collapse-btn')?.addEventListener('click', () => {
@@ -1580,7 +1559,7 @@
       clearAllHighlights();
       state.sessions = findCalendarSessions();
       logMessage(
-        t('logRescanned', `🔄 تم فحص التقويم: تم العثور على ${state.sessions.length} حصة.`, [
+        t('logRescanned', `تم فحص التقويم: تم العثور على ${state.sessions.length} حصة.`, [
           String(state.sessions.length),
         ]),
       );
@@ -1589,18 +1568,22 @@
 
     document.getElementById('twc-set-mic')?.addEventListener('change', (e) => {
       state.settings.disableMic = e.target.checked;
+      saveSettings();
     });
 
     document.getElementById('twc-set-cam')?.addEventListener('change', (e) => {
       state.settings.disableCamera = e.target.checked;
+      saveSettings();
     });
 
     document.getElementById('twc-set-chat')?.addEventListener('change', (e) => {
       state.settings.disableChat = e.target.checked;
+      saveSettings();
     });
 
     document.getElementById('twc-set-reactions')?.addEventListener('change', (e) => {
       state.settings.disableReactions = e.target.checked;
+      saveSettings();
     });
 
     document.getElementById('twc-start-btn')?.addEventListener('click', runAllSessions);
@@ -1615,7 +1598,7 @@
       state.isRunning = false;
       clearAllHighlights();
       renderWidget();
-      logMessage(t('logCancelled', '⏹️ تم إلغاء العملية بناءً على طلبك.'));
+      logMessage(t('logCancelled', 'تم إلغاء العملية بناءً على طلبك.'));
     });
 
     document.getElementById('twc-tab-logs')?.addEventListener('click', () => {
@@ -1727,23 +1710,33 @@
       .replace(/"/g, '&quot;');
   }
 
+  // --- Saved options and language ---
+  chrome.storage?.local.get(['twc_settings', 'uiLang'], (stored) => {
+    Object.assign(state.settings, stored.twc_settings);
+    state.language = stored.uiLang || null;
+    renderWidget();
+  });
+  chrome.storage?.onChanged.addListener((changes) => {
+    if (changes.twc_settings) Object.assign(state.settings, changes.twc_settings.newValue);
+    if (changes.uiLang) state.language = changes.uiLang.newValue;
+    if (changes.twc_settings || changes.uiLang) renderWidget();
+  });
+
   // --- Runtime Messages ---
   chrome.runtime?.onMessage?.addListener((request, sender, sendResponse) => {
     const sessions = findCalendarSessions();
 
     if (request.action === 'GET_STATUS') {
-      const teamsLang = detectTeamsLanguage();
-      const teamsDir = getTeamsDir(teamsLang);
-      sendResponse({
-        isRunning: state.isRunning,
-        isPaused: state.isPaused,
-        sessionCount: sessions.length,
-        settings: state.settings,
-        logs: state.logs.slice(0, 10),
-        hasCal: sessions.length > 0,
-        teamsLanguage: teamsLang,
-        teamsDir: teamsDir,
-      });
+      const reply = () =>
+        sendResponse({
+          isRunning: state.isRunning,
+          sessionCount: findCalendarSessions().length,
+          teamsLanguage: detectTeamsLanguage(),
+        });
+      if (sessions.length > 0 || state.isRunning) reply();
+      else if (window === window.top)
+        setTimeout(reply, 400); // give a calendar frame the chance to answer first
+      else return false;
       return true;
     } else if (request.action === 'START_AUTOMATION') {
       if (request.settings) {

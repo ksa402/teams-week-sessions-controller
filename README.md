@@ -17,6 +17,7 @@ Configure the meeting options of a whole week of Microsoft Teams sessions in one
 
 ## Features
 
+- One shared design in Arabic and English, light or dark with your system
 - Finds the sessions in the calendar's week view
 - Turns off microphone, camera, chat and reactions, as you choose
 - Floating panel with progress and a live log
@@ -58,11 +59,11 @@ Everything runs in your browser. See the [privacy policy](PRIVACY.md).
 ```text
 src/                 # the extension itself
 ├── manifest.json
-├── _locales/        # store name and message translations
+├── _locales/        # store name and description translations
 ├── content/         # scripts and styles that run on the page
 ├── icons/           # extension icons
 ├── popup/           # toolbar popup
-├── shared/          # translations used by several parts
+└── shared/          # the design and code every popup shares
 store/               # Chrome Web Store images
 tools/package.py     # builds the store upload
 ```

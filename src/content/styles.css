@@ -2,19 +2,16 @@
  * Teams Week Sessions Controller: styles injected into the page.
  */
 
-/* Calendar Elements Highlight During Execution */
+/* ---------- marks on the calendar ---------- */
 .twc-highlight-active {
-  outline: 3px solid #ffaa00 !important;
-  box-shadow: 0 0 15px rgba(255, 170, 0, 0.7) !important;
+  outline: 3px solid #d97706 !important;
+  outline-offset: 1px;
   position: relative !important;
   z-index: 999999 !important;
-  transition: all 0.3s ease-in-out !important;
-  animation: twc-pulse 1.5s infinite alternate !important;
 }
 
 .twc-highlight-done {
-  outline: 2px solid #107c10 !important;
-  box-shadow: 0 0 10px rgba(16, 124, 16, 0.4) !important;
+  outline: 2px solid #146c43 !important;
   position: relative !important;
 }
 
@@ -22,11 +19,11 @@
   content: attr(data-twc-label);
   position: absolute;
   top: 2px;
-  left: 4px;
-  background: #107c10;
+  inset-inline-start: 4px;
+  background: #146c43;
   color: #ffffff;
   font-size: 10px;
-  font-weight: bold;
+  font-weight: 600;
   padding: 1px 6px;
   border-radius: 4px;
   z-index: 10;
@@ -41,480 +38,322 @@
   content: '✓ تم الضبط';
 }
 
-@keyframes twc-pulse {
-  0% {
-    transform: scale(1);
-    filter: brightness(1);
-  }
-  100% {
-    transform: scale(1.02);
-    filter: brightness(1.2);
-  }
-}
-
-/* ==========================================================================
-   Floating In-Page Widget
-   ========================================================================== */
-
+/* ---------- floating panel: same colours, shapes and buttons as the toolbar popup ---------- */
 .twc-widget {
+  --surface: #ffffff;
+  --sunken: #f3f4f7;
+  --ink: #171a21;
+  --muted: #59606e;
+  --line: #e1e4ea;
+  --accent: #544fc0;
+  --accent-text: #544fc0;
   position: fixed;
   bottom: 24px;
   z-index: 2147483647;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Cairo', 'Tahoma', Roboto, sans-serif;
-  color: #ffffff;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-sizing: border-box;
+  font:
+    13px/1.55 'Segoe UI',
+    system-ui,
+    Tahoma,
+    sans-serif;
+  color: var(--ink);
+  text-align: start;
 }
 
-/* RTL Placement (Arabic/Urdu) - placed at bottom left so it does not cover right sidebar in Teams RTL */
-.twc-widget[dir='rtl'],
+@media (prefers-color-scheme: dark) {
+  .twc-widget {
+    --surface: #1c1e25;
+    --sunken: #262932;
+    --ink: #eceef3;
+    --muted: #a2a9b8;
+    --line: #333744;
+    --accent-text: #bebcea;
+  }
+}
+
 .twc-widget.twc-rtl {
-  direction: rtl;
-  text-align: right;
   left: 24px;
-  right: auto;
 }
-
-/* LTR Placement (English/European) - placed at bottom right so it does not cover Teams left navigation rail */
-.twc-widget[dir='ltr'],
 .twc-widget.twc-ltr {
-  direction: ltr;
-  text-align: left;
   right: 24px;
-  left: auto;
 }
 
 .twc-widget * {
   box-sizing: border-box;
 }
 
-/* Collapsed Pill State */
 .twc-widget.twc-collapsed .twc-pill {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: linear-gradient(135deg, #5b5fc7, #464feb);
+  background: var(--accent);
   color: #ffffff;
-  padding: 10px 18px;
-  border-radius: 50px;
+  padding: 9px 16px;
+  border-radius: 8px;
   cursor: pointer;
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.35),
-    0 2px 6px rgba(91, 95, 199, 0.4);
-  font-size: 14px;
   font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
-
 .twc-widget.twc-collapsed .twc-pill:hover {
-  transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  filter: brightness(1.1);
 }
 
-.twc-pill-icon {
-  font-size: 18px;
-}
-
-/* Expanded Card State */
 .twc-widget.twc-expanded {
-  width: 380px;
+  width: 360px;
   max-width: calc(100vw - 48px);
-  background: #1f1f28;
-  background: rgba(30, 30, 42, 0.95);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 16px;
-  box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.5),
-    0 4px 12px rgba(91, 95, 199, 0.25);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
-/* Header */
 .twc-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 16px;
-  background: rgba(91, 95, 199, 0.18);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--accent) 11%, var(--surface));
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, var(--surface));
 }
-
 .twc-title {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 700;
-  color: #ffffff;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-weight: 650;
 }
-
 .twc-count-badge {
-  background: #5b5fc7;
+  background: var(--accent);
   color: #ffffff;
   font-size: 11px;
-  padding: 2px 7px;
-  border-radius: 12px;
-  font-weight: normal;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 6px;
 }
-
 .twc-header-actions {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
-
-.twc-btn-icon {
-  background: transparent;
-  border: none;
-  color: #d1d1d6;
+.twc-widget button {
+  font-family: inherit;
   cursor: pointer;
-  font-size: 14px;
-  padding: 4px 6px;
+}
+.twc-widget button.twc-btn-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--line);
   border-radius: 6px;
-  transition: background 0.2s;
+  color: var(--muted);
+}
+.twc-widget button.twc-btn-icon:hover {
+  color: var(--ink);
+}
+.twc-btn-icon svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.twc-btn-icon:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-}
-
-/* Body */
 .twc-body {
-  padding: 16px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   max-height: 520px;
   overflow-y: auto;
 }
-
 .twc-section-title {
   font-size: 12px;
-  font-weight: 600;
-  color: #a0a0b2;
+  font-weight: 650;
+  color: var(--muted);
 }
 
-/* Toggles Grid */
 .twc-toggles-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  background: rgba(0, 0, 0, 0.25);
-  padding: 10px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  gap: 6px;
 }
-
 .twc-checkbox-label {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: #e4e4ed;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   cursor: pointer;
   user-select: none;
 }
-
+.twc-checkbox-label:has(input:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, var(--surface));
+}
 .twc-checkbox-label input[type='checkbox'] {
-  accent-color: #5b5fc7;
-  width: 15px;
-  height: 15px;
-  cursor: pointer;
+  accent-color: var(--accent);
+  margin: 0;
 }
 
-/* Smart Adaptive Speed Bar */
-.twc-speed-badge-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(91, 95, 199, 0.15);
-  border: 1px solid rgba(127, 133, 245, 0.3);
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 11px;
-}
-
-.twc-smart-tag {
-  color: #aab1fa;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.twc-smart-desc {
-  color: #a0a0b2;
-  font-size: 10px;
-}
-
-/* Action Buttons */
 .twc-actions-row {
   display: flex;
   gap: 8px;
-  margin-top: 4px;
 }
-
-.twc-btn {
+.twc-widget button.twc-btn {
   flex: 1;
-  padding: 10px 14px;
+  padding: 9px 14px;
   border-radius: 8px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
   font-size: 13px;
   font-weight: 600;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: all 0.2s ease;
-  font-family: inherit;
 }
-
-.twc-btn-primary {
-  background: #5b5fc7;
+.twc-widget button.twc-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
   color: #ffffff;
 }
-
-.twc-btn-primary:hover {
-  background: #464feb;
-  box-shadow: 0 4px 14px rgba(70, 79, 235, 0.4);
-}
-
-.twc-btn-warning {
-  background: #d88100;
+.twc-widget button.twc-btn-danger {
+  background: #b3261e;
+  border-color: #b3261e;
   color: #ffffff;
 }
-
-.twc-btn-warning:hover {
-  background: #b56c00;
-}
-
-.twc-btn-danger {
-  background: #c50f1f;
-  color: #ffffff;
-}
-
-.twc-btn-danger:hover {
-  background: #a80000;
-}
-
-/* Progress Bar */
-.twc-progress-box {
-  background: rgba(0, 0, 0, 0.3);
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+.twc-widget button.twc-btn:hover {
+  filter: brightness(1.1);
 }
 
 .twc-progress-info {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
-  color: #d1d1d6;
-  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--muted);
 }
-
 .twc-progress-track {
-  width: 100%;
   height: 6px;
-  background: #333344;
-  border-radius: 4px;
+  margin-top: 4px;
+  background: var(--sunken);
+  border-radius: 3px;
   overflow: hidden;
 }
-
 .twc-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #5b5fc7, #0eb244);
-  border-radius: 4px;
+  background: var(--accent);
   transition: width 0.3s ease;
 }
 
-/* Tabs */
 .twc-tabs-bar {
   display: flex;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  gap: 8px;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
 }
-
-.twc-tab-btn {
-  background: transparent;
-  border: none;
-  color: #8a8a9e;
-  padding: 6px 10px;
+.twc-widget button.twc-tab-btn {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  padding: 4px 8px;
   font-size: 12px;
-  cursor: pointer;
-  position: relative;
-  font-family: inherit;
-  transition: color 0.2s;
 }
-
-.twc-tab-btn.active {
-  color: #ffffff;
+.twc-widget button.twc-tab-btn.active {
+  color: var(--ink);
+  border-bottom-color: var(--accent-text);
   font-weight: 600;
 }
 
-.twc-tab-btn.active::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  right: 0;
-  left: 0;
-  height: 2px;
-  background: #5b5fc7;
-}
-
-/* Live Logs Box */
-.twc-log-box {
-  background: #14141c;
+.twc-log-box,
+.twc-sessions-box {
+  background: var(--sunken);
   border-radius: 8px;
   padding: 8px;
   font-size: 11px;
-  max-height: 140px;
+  max-height: 160px;
   overflow-y: auto;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  font-family: monospace, sans-serif;
-  line-height: 1.5;
 }
-
 .twc-log-item {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   margin-bottom: 4px;
-  color: #e0e0ea;
 }
-
-.twc-log-time {
-  color: #7b7b91;
+.twc-log-time,
+.twc-session-num,
+.twc-session-time {
+  color: var(--muted);
   flex-shrink: 0;
 }
-
-/* Sessions Table Box */
-.twc-sessions-box {
-  background: #14141c;
-  border-radius: 8px;
-  padding: 6px;
-  max-height: 180px;
-  overflow-y: auto;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
 .twc-session-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 6px 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  font-size: 11px;
   gap: 8px;
+  padding: 5px 2px;
 }
-
+.twc-session-row + .twc-session-row {
+  border-top: 1px solid var(--line);
+}
 .twc-session-num {
-  color: #7b7b91;
-  font-weight: bold;
   width: 16px;
 }
-
 .twc-session-details {
   flex: 1;
   overflow: hidden;
 }
-
 .twc-session-name {
-  color: #ffffff;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.twc-session-time {
-  color: #8e8ea6;
-  font-size: 10px;
-}
-
-/* Status Badges */
 .twc-badge {
-  padding: 2px 6px;
+  padding: 1px 6px;
   border-radius: 4px;
   font-size: 10px;
   white-space: nowrap;
+  border: 1px solid var(--line);
+  background: var(--surface);
 }
-
-.badge-pending {
-  background: #333344;
-  color: #adadad;
-}
-
 .badge-processing {
-  background: #ffaa00;
-  color: #000000;
-  font-weight: bold;
+  background: #8a5300;
+  border-color: #8a5300;
+  color: #ffffff;
 }
-
 .badge-done {
-  background: #107c10;
+  background: #146c43;
+  border-color: #146c43;
   color: #ffffff;
 }
-
 .badge-skipped {
-  background: #0078d4;
+  background: var(--accent);
+  border-color: var(--accent);
   color: #ffffff;
 }
-
 .badge-error {
-  background: #c50f1f;
+  background: #b3261e;
+  border-color: #b3261e;
   color: #ffffff;
 }
-
 .twc-empty-hint {
   text-align: center;
-  color: #7b7b91;
-  padding: 16px;
-  font-size: 11px;
+  color: var(--muted);
+  padding: 12px;
 }
 
-/* Footer & Support Link */
 .twc-footer {
-  margin-top: 10px;
   padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  text-align: center;
 }
-
-.twc-coffee-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: linear-gradient(135deg, #ffdd00 0%, #fbbf24 100%);
-  color: #1a1a1a !important;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 5px 12px;
-  border-radius: 16px;
+.twc-widget a.twc-coffee-link {
+  color: var(--muted);
   text-decoration: none;
-  box-shadow: 0 2px 8px rgba(251, 191, 36, 0.25);
-  transition: all 0.2s ease;
-  cursor: pointer;
-  border: none;
+  font-weight: 600;
 }
-
-.twc-coffee-link:hover {
-  background: linear-gradient(135deg, #ffe53b 0%, #ff9900 100%);
-  color: #000000 !important;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.4);
-}
-
-.twc-coffee-icon {
-  font-size: 13px;
+.twc-widget a.twc-coffee-link:hover {
+  color: var(--accent-text);
 }

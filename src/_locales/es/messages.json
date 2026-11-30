@@ -1,0 +1,201 @@
+{
+  "appName": {
+    "message": "Controlador Semanal de Clases Teams"
+  },
+  "appShortName": {
+    "message": "Controlador Teams"
+  },
+  "appDesc": {
+    "message": "Configure por lotes todas las clases de la semana en Microsoft Teams y Outlook con un solo clic (micrófono, cámara, chat, reacciones)."
+  },
+  "popupTitle": {
+    "message": "Controlador de Clases Semanales"
+  },
+  "calendarStatus": {
+    "message": "Estado del calendario:"
+  },
+  "detectedCount": {
+    "message": "$COUNT$ clases detectadas",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessions": {
+    "message": "Abrir calendario (Vista semana)"
+  },
+  "inactive": {
+    "message": "Inactivo"
+  },
+  "needsReload": {
+    "message": "Se requiere recargar"
+  },
+  "reloadNotice": {
+    "message": "Recargue la página de Teams para activar la extensión."
+  },
+  "reloadBtn": {
+    "message": "Recargar página ahora 🔄"
+  },
+  "disableSettings": {
+    "message": "Opciones para desactivar:"
+  },
+  "mic": {
+    "message": "🎤 Silenciar micrófono"
+  },
+  "cam": {
+    "message": "📷 Apagar cámara"
+  },
+  "chat": {
+    "message": "💬 Desactivar chat"
+  },
+  "reactions": {
+    "message": "👍 Desactivar reacciones"
+  },
+  "speedMode": {
+    "message": "⚡ Modo adaptable rápido"
+  },
+  "speedDesc": {
+    "message": "Avanza en cuanto cargan los elementos"
+  },
+  "startBtn": {
+    "message": "🚀 Iniciar ajuste inteligente"
+  },
+  "stopBtn": {
+    "message": "⏹️ Cancelar operación"
+  },
+  "pauseBtn": {
+    "message": "⏸️ Pausar"
+  },
+  "resumeBtn": {
+    "message": "▶️ Reanudar"
+  },
+  "refreshBtn": {
+    "message": "Reescanear calendario"
+  },
+  "tabLiveLog": {
+    "message": "Registro en vivo"
+  },
+  "tabSessionsList": {
+    "message": "Lista de clases"
+  },
+  "noteText": {
+    "message": "Nota: Aparece un widget flotante en la página del calendario para seguir el progreso."
+  },
+  "statusReady": {
+    "message": "Listo para iniciar"
+  },
+  "statusCompleted": {
+    "message": "🎉 ¡Ajuste por lotes completado con éxito!"
+  },
+  "statusCancelled": {
+    "message": "⏹️ Operación cancelada."
+  },
+  "widgetPillTitle": {
+    "message": "Abrir el panel de control de sesiones"
+  },
+  "widgetPillText": {
+    "message": "Ajuste rápido inteligente ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "widgetTitle": {
+    "message": "Configuración intelligente de sesiones"
+  },
+  "collapseTitle": {
+    "message": "Minimizar ventana"
+  },
+  "processingSession": {
+    "message": "Procesando sesión $CURRENT$ de $TOTAL$",
+    "placeholders": {
+      "CURRENT": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "completedCount": {
+    "message": "Completado ($TOTAL$/$TOTAL$)",
+    "placeholders": {
+      "TOTAL": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptySessionsHint": {
+    "message": "Haz clic en \"Volver a escanear\" para detectar sesiones"
+  },
+  "statusPending": {
+    "message": "Pendiente"
+  },
+  "statusDone": {
+    "message": "Guardado y aplicado ✓"
+  },
+  "statusSkipped": {
+    "message": "Ya configurado"
+  },
+  "statusFailed": {
+    "message": "Fallido"
+  },
+  "badgeDoneLabel": {
+    "message": "✓ Listo"
+  },
+  "logStarting": {
+    "message": "🚀 Iniciando configuración inteligente para $COUNT$ sesiones...",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logCompleted": {
+    "message": "🎉 ¡Configuración inteligente completada!\n- Guardadas y aplicadas: $DONE$\n- Preconfiguradas: $SKIPPED$\n- Errores: $ERRORS$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      },
+      "ERRORS": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPaused": {
+    "message": "⏸️ Operación pausada..."
+  },
+  "logCancelled": {
+    "message": "⏹️ Operación cancelada."
+  },
+  "logHighlightsCleared": {
+    "message": "✨ Resaltados de sesiones eliminados."
+  },
+  "logRescanned": {
+    "message": "🔄 Calendario reescaneado: $COUNT$ sesiones encontradas.",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logDetected": {
+    "message": "✓ $COUNT$ sesiones detectadas en el calendario.",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessionsAlert": {
+    "message": "¡No se encontraron sesiones en el calendario actual!\nAsegúrate de que la vista del calendario esté en \"Semana\"."
+  },
+  "buyMeACoffee": {
+    "message": "Cómprame un café ☕"
+  }
+}

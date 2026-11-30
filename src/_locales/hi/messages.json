@@ -1,0 +1,201 @@
+{
+  "appName": {
+    "message": "टीम सत्र नियंत्रक - सप्ताह"
+  },
+  "appShortName": {
+    "message": "टीम्स नियंत्रक"
+  },
+  "appDesc": {
+    "message": "Microsoft Teams और Outlook कैलेंडर पर सप्ताह के सभी सत्रों को एक क्लिक में सेट करें (माइक, कैमरा, चैट, प्रतिक्रियाएं बंद करें)।"
+  },
+  "popupTitle": {
+    "message": "साप्ताहिक सत्र नियंत्रक"
+  },
+  "calendarStatus": {
+    "message": "कैलेंडर स्थिति:"
+  },
+  "detectedCount": {
+    "message": "$COUNT$ सत्र मिले",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessions": {
+    "message": "कैलेंडर खोलें (सप्ताह दृश्य)"
+  },
+  "inactive": {
+    "message": "निष्क्रिय"
+  },
+  "needsReload": {
+    "message": "पेज रीलोड आवश्यक"
+  },
+  "reloadNotice": {
+    "message": "एक्सटेंशन सक्रिय करने के लिए कृपया टीम्स पेज को रीलोड करें।"
+  },
+  "reloadBtn": {
+    "message": "पेज रीलोड करें 🔄"
+  },
+  "disableSettings": {
+    "message": "बंद करने के विकल्प:"
+  },
+  "mic": {
+    "message": "🎤 माइक म्यूट करें"
+  },
+  "cam": {
+    "message": "📷 कैमरा बंद करें"
+  },
+  "chat": {
+    "message": "💬 चैट बंद करें"
+  },
+  "reactions": {
+    "message": "👍 प्रतिक्रियाएं बंद करें"
+  },
+  "speedMode": {
+    "message": "⚡ स्मार्ट तेज मोड"
+  },
+  "speedDesc": {
+    "message": "एलिमेंट्स लोड होते ही तुरंत आगे बढ़ता है"
+  },
+  "startBtn": {
+    "message": "🚀 स्मार्ट सेटअप शुरू करें"
+  },
+  "stopBtn": {
+    "message": "⏹️ ऑपरेशन रद्द करें"
+  },
+  "pauseBtn": {
+    "message": "⏸️ रोकें"
+  },
+  "resumeBtn": {
+    "message": "▶️ जारी रखें"
+  },
+  "refreshBtn": {
+    "message": "कैलेंडर फिर से जांचें"
+  },
+  "tabLiveLog": {
+    "message": "लाइव लॉग"
+  },
+  "tabSessionsList": {
+    "message": "सत्र सूची"
+  },
+  "noteText": {
+    "message": "नोट: प्रगति ट्रैक करने के लिए कैलेंडर पेज पर एक फ्लोटिंग विजेट दिखाई देता है।"
+  },
+  "statusReady": {
+    "message": "शुरू करने के लिए तैयार"
+  },
+  "statusCompleted": {
+    "message": "🎉 सभी सत्र सफलतापूर्वक कॉन्फ़िगर किए गए!"
+  },
+  "statusCancelled": {
+    "message": "⏹️ ऑपरेशन रद्द कर दिया गया।"
+  },
+  "widgetPillTitle": {
+    "message": "साप्ताहिक सत्र नियंत्रण पैनल खोलें"
+  },
+  "widgetPillText": {
+    "message": "स्मार्ट त्वरित सेटअप ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "widgetTitle": {
+    "message": "सत्रों का स्मार्ट सेटअप"
+  },
+  "collapseTitle": {
+    "message": "विंडो छोटा करें"
+  },
+  "processingSession": {
+    "message": "सत्र प्रसंस्कृत हो रहा है: $CURRENT$ / $TOTAL$",
+    "placeholders": {
+      "CURRENT": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "completedCount": {
+    "message": "पूर्ण ($TOTAL$/$TOTAL$)",
+    "placeholders": {
+      "TOTAL": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptySessionsHint": {
+    "message": "कैलेंडर से सत्रों का पता लगाने के लिए \"पुनः स्कैन करें\" पर क्लिक करें"
+  },
+  "statusPending": {
+    "message": "लंबित"
+  },
+  "statusDone": {
+    "message": "सहेजा और लागू किया गया ✓"
+  },
+  "statusSkipped": {
+    "message": "पहले से कॉन्फ़िगर किया गया"
+  },
+  "statusFailed": {
+    "message": "विफल"
+  },
+  "badgeDoneLabel": {
+    "message": "✓ पूर्ण"
+  },
+  "logStarting": {
+    "message": "🚀 $COUNT$ साप्ताहिक सत्रों के लिए स्मार्ट सेटअप शुरू...",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logCompleted": {
+    "message": "🎉 स्मार्ट सेटअप पूरा हुआ!\n- सहेजा और लागू किया: $DONE$\n- पहले से कॉन्फ़िगर: $SKIPPED$\n- त्रुटियाँ: $ERRORS$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      },
+      "ERRORS": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPaused": {
+    "message": "⏸️ प्रक्रिया रुकी हुई है..."
+  },
+  "logCancelled": {
+    "message": "⏹️ प्रक्रिया रद्द कर दी गई।"
+  },
+  "logHighlightsCleared": {
+    "message": "✨ सत्र हाइलाइट हटा दिए गए।"
+  },
+  "logRescanned": {
+    "message": "🔄 कैलेंडर पुनः स्कैन किया गया: $COUNT$ सत्र मिले।",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logDetected": {
+    "message": "✓ कैलेंडर में $COUNT$ सत्र पाए गए।",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessionsAlert": {
+    "message": "वर्तमान कैलेंडर में कोई सत्र नहीं मिला!\nकृपया सुनिश्चित करें कि कैलेंडर दृश्य \"सप्ताह\" पर सेट है।"
+  },
+  "buyMeACoffee": {
+    "message": "मुझे एक कॉफ़ी पिलाएं ☕"
+  }
+}

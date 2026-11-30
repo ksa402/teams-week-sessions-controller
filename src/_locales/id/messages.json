@@ -1,0 +1,201 @@
+{
+  "appName": {
+    "message": "Pengontrol Sesi Mingguan Teams"
+  },
+  "appShortName": {
+    "message": "Pengontrol Teams"
+  },
+  "appDesc": {
+    "message": "Konfigurasikan semua sesi mingguan di Microsoft Teams & Kalender Outlook secara batch dengan satu klik (matikan mikrofon, kamera, obrolan, reaksi)."
+  },
+  "popupTitle": {
+    "message": "Pengontrol Sesi Mingguan"
+  },
+  "calendarStatus": {
+    "message": "Status Kalender:"
+  },
+  "detectedCount": {
+    "message": "$COUNT$ sesi terdeteksi",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessions": {
+    "message": "Buka Kalender (Tampilan minggu)"
+  },
+  "inactive": {
+    "message": "Tidak Aktif"
+  },
+  "needsReload": {
+    "message": "Perlu memuat ulang halaman"
+  },
+  "reloadNotice": {
+    "message": "Muat ulang halaman Teams untuk mengaktifkan ekstensi."
+  },
+  "reloadBtn": {
+    "message": "Muat Ulang Halaman 🔄"
+  },
+  "disableSettings": {
+    "message": "Opsi yang Dinonaktifkan:"
+  },
+  "mic": {
+    "message": "🎤 Matikan Mikrofon"
+  },
+  "cam": {
+    "message": "📷 Matikan Kamera"
+  },
+  "chat": {
+    "message": "💬 Matikan Obrolan"
+  },
+  "reactions": {
+    "message": "👍 Matikan Reaksi"
+  },
+  "speedMode": {
+    "message": "⚡ Mode Adaptif Cepat"
+  },
+  "speedDesc": {
+    "message": "Langsung lanjut setelah elemen dimuat"
+  },
+  "startBtn": {
+    "message": "🚀 Mulai Pengaturan Cerdas"
+  },
+  "stopBtn": {
+    "message": "⏹️ Batalkan Operasi"
+  },
+  "pauseBtn": {
+    "message": "⏸️ Jeda"
+  },
+  "resumeBtn": {
+    "message": "▶️ Lanjutkan"
+  },
+  "refreshBtn": {
+    "message": "Pindai Ulang Kalender"
+  },
+  "tabLiveLog": {
+    "message": "Log Langsung"
+  },
+  "tabSessionsList": {
+    "message": "Daftar Sesi"
+  },
+  "noteText": {
+    "message": "Catatan: Widget mengambang muncul langsung di halaman kalender untuk melacak progres."
+  },
+  "statusReady": {
+    "message": "Siap untuk memulai"
+  },
+  "statusCompleted": {
+    "message": "🎉 Pengaturan sesi berhasil diselesaikan!"
+  },
+  "statusCancelled": {
+    "message": "⏹️ Operasi dibatalkan."
+  },
+  "widgetPillTitle": {
+    "message": "Buka Panel Kontrol Sesi Mingguan"
+  },
+  "widgetPillText": {
+    "message": "Pengaturan Cepat Cerdas ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "widgetTitle": {
+    "message": "Pengaturan Sesi Cerdas"
+  },
+  "collapseTitle": {
+    "message": "Minimalkan Jendela"
+  },
+  "processingSession": {
+    "message": "Memproses sesi $CURRENT$ dari $TOTAL$",
+    "placeholders": {
+      "CURRENT": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "completedCount": {
+    "message": "Selesai ($TOTAL$/$TOTAL$)",
+    "placeholders": {
+      "TOTAL": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptySessionsHint": {
+    "message": "Klik \"Pindai Ulang\" untuk mendeteksi sesi dari kalender"
+  },
+  "statusPending": {
+    "message": "Tertunda"
+  },
+  "statusDone": {
+    "message": "Disimpan & Diterapkan ✓"
+  },
+  "statusSkipped": {
+    "message": "Sudah Dikonfigurasi"
+  },
+  "statusFailed": {
+    "message": "Gagal"
+  },
+  "badgeDoneLabel": {
+    "message": "✓ Selesai"
+  },
+  "logStarting": {
+    "message": "🚀 Memulai pengaturan cerdas untuk $COUNT$ sesi mingguan...",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logCompleted": {
+    "message": "🎉 Pengaturan cerdas selesai!\n- Disimpan & diterapkan: $DONE$\n- Pra-konfigurasi: $SKIPPED$\n- Kesalahan: $ERRORS$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      },
+      "ERRORS": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPaused": {
+    "message": "⏸️ Operasi dijeda..."
+  },
+  "logCancelled": {
+    "message": "⏹️ Operasi dibatalkan."
+  },
+  "logHighlightsCleared": {
+    "message": "✨ Sorotan sesi dihapus."
+  },
+  "logRescanned": {
+    "message": "🔄 Kalender dipindai ulang: ditemukan $COUNT$ sesi.",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logDetected": {
+    "message": "✓ Terdeteksi $COUNT$ sesi di kalender.",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessionsAlert": {
+    "message": "Tidak ada sesi yang ditemukan di kalender saat ini!\nPastikan tampilan kalender diatur ke \"Minggu\"."
+  },
+  "buyMeACoffee": {
+    "message": "Belikan saya kopi ☕"
+  }
+}

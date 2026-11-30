@@ -1,0 +1,201 @@
+{
+  "appName": {
+    "message": "Управление недельными уроками Teams"
+  },
+  "appShortName": {
+    "message": "Teams Контроллер"
+  },
+  "appDesc": {
+    "message": "Пакетная настройка всех занятий недели в Microsoft Teams и календаре Outlook в один клик (микрофон, камера, чат, реакции)."
+  },
+  "popupTitle": {
+    "message": "Управление уроками недели"
+  },
+  "calendarStatus": {
+    "message": "Статус календаря:"
+  },
+  "detectedCount": {
+    "message": "Обнаружено занятий: $COUNT$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessions": {
+    "message": "Откройте календарь (Неделя)"
+  },
+  "inactive": {
+    "message": "Неактивно"
+  },
+  "needsReload": {
+    "message": "Требуется перезагрузка"
+  },
+  "reloadNotice": {
+    "message": "Перезагрузите страницу Teams для активации расширения."
+  },
+  "reloadBtn": {
+    "message": "Перезагрузить страницу 🔄"
+  },
+  "disableSettings": {
+    "message": "Параметры отключения:"
+  },
+  "mic": {
+    "message": "🎤 Выключить микрофон"
+  },
+  "cam": {
+    "message": "📷 Выключить камеру"
+  },
+  "chat": {
+    "message": "💬 Отключить чат"
+  },
+  "reactions": {
+    "message": "👍 Отключить реакции"
+  },
+  "speedMode": {
+    "message": "⚡ Умный быстрый режим"
+  },
+  "speedDesc": {
+    "message": "Переход сразу после загрузки элементов"
+  },
+  "startBtn": {
+    "message": "🚀 Запустить умную настройку"
+  },
+  "stopBtn": {
+    "message": "⏹️ Отменить операцию"
+  },
+  "pauseBtn": {
+    "message": "⏸️ Пауза"
+  },
+  "resumeBtn": {
+    "message": "▶️ Возобновить"
+  },
+  "refreshBtn": {
+    "message": "Обновить календарь"
+  },
+  "tabLiveLog": {
+    "message": "Журнал"
+  },
+  "tabSessionsList": {
+    "message": "Список занятий"
+  },
+  "noteText": {
+    "message": "Примечание: Плавающий виджет отображается прямо на странице календаря."
+  },
+  "statusReady": {
+    "message": "Готово к запуску"
+  },
+  "statusCompleted": {
+    "message": "🎉 Настройка занятий успешно завершена!"
+  },
+  "statusCancelled": {
+    "message": "⏹️ Операция отменена."
+  },
+  "widgetPillTitle": {
+    "message": "Открыть панель управления занятиями недели"
+  },
+  "widgetPillText": {
+    "message": "Умная быстрая настройка ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "widgetTitle": {
+    "message": "Умная настройка занятий"
+  },
+  "collapseTitle": {
+    "message": "Свернуть окно"
+  },
+  "processingSession": {
+    "message": "Обработка занятия $CURRENT$ из $TOTAL$",
+    "placeholders": {
+      "CURRENT": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "completedCount": {
+    "message": "Завершено ($TOTAL$/$TOTAL$)",
+    "placeholders": {
+      "TOTAL": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptySessionsHint": {
+    "message": "Нажмите «Повторить поиск», чтобы обнаружить занятия в календаре"
+  },
+  "statusPending": {
+    "message": "В очереди"
+  },
+  "statusDone": {
+    "message": "Сохранено и применено ✓"
+  },
+  "statusSkipped": {
+    "message": "Уже настроено"
+  },
+  "statusFailed": {
+    "message": "Ошибка"
+  },
+  "badgeDoneLabel": {
+    "message": "✓ Готово"
+  },
+  "logStarting": {
+    "message": "🚀 Запуск умной настройки для $COUNT$ занятий недели...",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logCompleted": {
+    "message": "🎉 Умная настройка успешно завершена!\n- Сохранено и применено: $DONE$\n- Уже настроено: $SKIPPED$\n- Ошибок: $ERRORS$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      },
+      "ERRORS": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPaused": {
+    "message": "⏸️ Операция приостановлена..."
+  },
+  "logCancelled": {
+    "message": "⏹️ Операция отменена."
+  },
+  "logHighlightsCleared": {
+    "message": "✨ Выделение занятий снято."
+  },
+  "logRescanned": {
+    "message": "🔄 Календарь повторно проверен: найдено занятий: $COUNT$.",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logDetected": {
+    "message": "✓ Обнаружено занятий в календаре: $COUNT$.",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessionsAlert": {
+    "message": "Занятия в текущем календаре не найдены!\nУбедитесь, что выбран режим просмотра «Неделя»."
+  },
+  "buyMeACoffee": {
+    "message": "Купите мне кофе ☕"
+  }
+}

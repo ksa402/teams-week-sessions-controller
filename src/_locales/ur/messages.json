@@ -1,0 +1,201 @@
+{
+  "appName": {
+    "message": "ٹیمز ہفتہ وار سیشنز کنٹرولر"
+  },
+  "appShortName": {
+    "message": "ٹیمز کنٹرولر"
+  },
+  "appDesc": {
+    "message": "مائیکروسافٹ ٹیمز اور آؤٹ لک کیلنڈر میں پورے ہفتے کے تمام سیشنز کو ایک کلک میں ترتیب دیں (مائک، کیمرہ، چیٹ، اور ردعمل بند کریں)۔"
+  },
+  "popupTitle": {
+    "message": "ہفتہ وار سیشنز کنٹرولر"
+  },
+  "calendarStatus": {
+    "message": "کیلنڈر کی صورتحال:"
+  },
+  "detectedCount": {
+    "message": "$COUNT$ سیشنز دریافت ہوئے",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessions": {
+    "message": "کیلنڈر کھولیں (ہفتہ کا منظر)"
+  },
+  "inactive": {
+    "message": "غیر فعال"
+  },
+  "needsReload": {
+    "message": "صفحہ ریفریش درکار ہے"
+  },
+  "reloadNotice": {
+    "message": "ایکسٹینشن کو فعال کرنے کے لیے ٹیمز کیلنڈر کا صفحہ ریفریش کریں۔"
+  },
+  "reloadBtn": {
+    "message": "صفحہ ابھی ریفریش کریں 🔄"
+  },
+  "disableSettings": {
+    "message": "غیر فعال کرنے کی ترتیبات:"
+  },
+  "mic": {
+    "message": "🎤 مائیک بند کریں"
+  },
+  "cam": {
+    "message": "📷 کیمرہ بند کریں"
+  },
+  "chat": {
+    "message": "💬 چیٹ بند کریں"
+  },
+  "reactions": {
+    "message": "👍 ردعمل بند کریں"
+  },
+  "speedMode": {
+    "message": "⚡ اسمارٹ فاسٹ موڈ"
+  },
+  "speedDesc": {
+    "message": "عناصر ظاہر ہوتے ہی فورا آگے بڑھتا ہے"
+  },
+  "startBtn": {
+    "message": "🚀 اسمارٹ سیٹ اپ شروع کریں"
+  },
+  "stopBtn": {
+    "message": "⏹️ عمل منسوخ کریں"
+  },
+  "pauseBtn": {
+    "message": "⏸️ وقفہ"
+  },
+  "resumeBtn": {
+    "message": "▶️ دوبارہ شروع کریں"
+  },
+  "refreshBtn": {
+    "message": "کیلنڈر دوبارہ چیک کریں"
+  },
+  "tabLiveLog": {
+    "message": "لائیو لاگ"
+  },
+  "tabSessionsList": {
+    "message": "سیشنز کی فہرست"
+  },
+  "noteText": {
+    "message": "نوٹ: کیلنڈر پیج پر براہ راست ایک تیرتا ہوا ویجیٹ نظر آتا ہے۔"
+  },
+  "statusReady": {
+    "message": "شروع کرنے کے لیے تیار"
+  },
+  "statusCompleted": {
+    "message": "🎉 تمام سیشنز کی سیٹنگ کامیابی سے مکمل ہو گئی!"
+  },
+  "statusCancelled": {
+    "message": "⏹️ عمل منسوخ کر دیا گیا۔"
+  },
+  "widgetPillTitle": {
+    "message": "ہفتہ وار سیشنز کنٹرول پینل کھولیں"
+  },
+  "widgetPillText": {
+    "message": "اسمارٹ فوری ترتیب ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "widgetTitle": {
+    "message": "سیشنز کی اسمارٹ ترتیب"
+  },
+  "collapseTitle": {
+    "message": "ونڈو کو چھوٹا کریں"
+  },
+  "processingSession": {
+    "message": "سیشن پر کام جاری: $CURRENT$ از $TOTAL$",
+    "placeholders": {
+      "CURRENT": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "completedCount": {
+    "message": "مکمل ہو گیا ($TOTAL$/$TOTAL$)",
+    "placeholders": {
+      "TOTAL": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptySessionsHint": {
+    "message": "کیلنڈر سے سیشنز پڑھنے کے لیے \"دوبارہ اسکین\" پر کلک کریں"
+  },
+  "statusPending": {
+    "message": "انتظار میں"
+  },
+  "statusDone": {
+    "message": "محفوظ اور لاگو ہو گیا ✓"
+  },
+  "statusSkipped": {
+    "message": "پہلے سے ترتیب شدہ"
+  },
+  "statusFailed": {
+    "message": "ناکام"
+  },
+  "badgeDoneLabel": {
+    "message": "✓ مکمل"
+  },
+  "logStarting": {
+    "message": "🚀 ہفتے کے $COUNT$ سیشنز کے لیے اسمارٹ ترتیب شروع...",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logCompleted": {
+    "message": "🎉 اسمارٹ ترتیب مکمل ہو گئی!\n- محفوظ اور لاگو: $DONE$\n- پہلے سے ترتیب شدہ: $SKIPPED$\n- غلطیاں: $ERRORS$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      },
+      "ERRORS": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPaused": {
+    "message": "⏸️ عمل عارضی طور پر روک دیا گیا..."
+  },
+  "logCancelled": {
+    "message": "⏹️ عمل منسوخ کر دیا گیا ہے۔"
+  },
+  "logHighlightsCleared": {
+    "message": "✨ سیشنز کی رنگین ہائی لائٹ ہٹا دی گئی۔"
+  },
+  "logRescanned": {
+    "message": "🔄 کیلنڈر دوبارہ اسکین ہوا: $COUNT$ سیشنز ملے۔",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logDetected": {
+    "message": "✓ کیلنڈر میں $COUNT$ سیشنز دریافت ہوئے۔",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessionsAlert": {
+    "message": "موجودہ کیلنڈر میں کوئی سیشن نہیں ملا!\nبراہ کرم یقینی بنائیں کہ کیلنڈر ویو \"ہفتہ\" پر سیٹ ہے۔"
+  },
+  "buyMeACoffee": {
+    "message": "مجھے ایک کافی پلائیں ☕"
+  }
+}

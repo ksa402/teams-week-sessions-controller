@@ -1,0 +1,201 @@
+{
+  "appName": {
+    "message": "تحكم حصص الأسبوع - مايكروسوفت تيمز"
+  },
+  "appShortName": {
+    "message": "تحكم حصص تيمز"
+  },
+  "appDesc": {
+    "message": "التحكم وضبط إعدادات جميع حصص الأسبوع على مايكروسوفت تيمز وتقويم أوتلوك دفعة واحدة وبشكل تسلسلي تلقائي بضغطة زر واحدة."
+  },
+  "popupTitle": {
+    "message": "تحكم حصص الأسبوع"
+  },
+  "calendarStatus": {
+    "message": "حالة التقويم:"
+  },
+  "detectedCount": {
+    "message": "تم اكتشاف $COUNT$ حصة",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessions": {
+    "message": "افتح التقويم (عرض الأسبوع)"
+  },
+  "inactive": {
+    "message": "غير نشط"
+  },
+  "needsReload": {
+    "message": "يتطلب تحديث الصفحة"
+  },
+  "reloadNotice": {
+    "message": "صفحة تيمز بحاجة لتحديث لتفعيل الاتصال مع الإضافة."
+  },
+  "reloadBtn": {
+    "message": "تحديث الصفحة الآن 🔄"
+  },
+  "disableSettings": {
+    "message": "خيارات التعطيل للحصص:"
+  },
+  "mic": {
+    "message": "🎤 كتم المايكروفون"
+  },
+  "cam": {
+    "message": "📷 إيقاف الكاميرا"
+  },
+  "chat": {
+    "message": "💬 إيقاف الدردشة"
+  },
+  "reactions": {
+    "message": "👍 إيقاف التفاعلات"
+  },
+  "speedMode": {
+    "message": "⚡ وضع تكيفي فائق السرعة"
+  },
+  "speedDesc": {
+    "message": "ينتقل فور انتهاء التحميل وظهور العناصر"
+  },
+  "startBtn": {
+    "message": "🚀 ابدأ الضبط الذكي السريع للأسبوع"
+  },
+  "stopBtn": {
+    "message": "⏹️ إلغاء العملية"
+  },
+  "pauseBtn": {
+    "message": "⏸️ إيقاف مؤقت"
+  },
+  "resumeBtn": {
+    "message": "▶️ استئناف"
+  },
+  "refreshBtn": {
+    "message": "إعادة فحص التقويم"
+  },
+  "tabLiveLog": {
+    "message": "السجل المباشر"
+  },
+  "tabSessionsList": {
+    "message": "قائمة الحصص"
+  },
+  "noteText": {
+    "message": "ملاحظة: تظهر لوحة تحكم عائمة مباشرة في زاوية صفحة التقويم لسهولة المتابعة أثناء ضبط الحصص."
+  },
+  "statusReady": {
+    "message": "جاهز للبدء"
+  },
+  "statusCompleted": {
+    "message": "🎉 اكتملت المعالجة الذكية السريعة!"
+  },
+  "statusCancelled": {
+    "message": "⏹️ تم إلغاء العملية بناءً على طلبك."
+  },
+  "widgetPillTitle": {
+    "message": "فتح لوحة تحكم حصص الأسبوع"
+  },
+  "widgetPillText": {
+    "message": "الضبط الذكي السريع ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "widgetTitle": {
+    "message": "الضبط الذكي السريع للحصص"
+  },
+  "collapseTitle": {
+    "message": "تصغير النافذة"
+  },
+  "processingSession": {
+    "message": "جاري المعالجة: الحصة $CURRENT$ من $TOTAL$",
+    "placeholders": {
+      "CURRENT": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "completedCount": {
+    "message": "تم الانتهاء ($TOTAL$/$TOTAL$)",
+    "placeholders": {
+      "TOTAL": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptySessionsHint": {
+    "message": "اضغط \"إعادة فحص\" لقراءة الحصص من التقويم"
+  },
+  "statusPending": {
+    "message": "في الانتظار"
+  },
+  "statusDone": {
+    "message": "تم الحفظ والتطبيق ✓"
+  },
+  "statusSkipped": {
+    "message": "مضبوطة مسبقاً"
+  },
+  "statusFailed": {
+    "message": "فشل"
+  },
+  "badgeDoneLabel": {
+    "message": "✓ تم الضبط"
+  },
+  "logStarting": {
+    "message": "🚀 بدء الضبط الذكي السريع لـ $COUNT$ حصة في الأسبوع...",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logCompleted": {
+    "message": "🎉 اكتملت المعالجة الذكية السريعة!\n- تم حفظها وتطبيقها: $DONE$\n- مضبوطة مسبقاً: $SKIPPED$\n- الأخطاء: $ERRORS$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      },
+      "ERRORS": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPaused": {
+    "message": "⏸️ العملية متوقفة مؤقتاً..."
+  },
+  "logCancelled": {
+    "message": "⏹️ تم إلغاء العملية بناءً على طلبك."
+  },
+  "logHighlightsCleared": {
+    "message": "✨ تم إزالة تمييز الألوان عن الحصص."
+  },
+  "logRescanned": {
+    "message": "🔄 تم فحص التقويم: تم العثور على $COUNT$ حصة.",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logDetected": {
+    "message": "✓ تم اكتشاف $COUNT$ حصة في التقويم.",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessionsAlert": {
+    "message": "لم يتم العثور على أي حصص في التقويم الحالي!\nتأكد من ضبط عرض التقويم على \"الأسبوع\" (Week View)."
+  },
+  "buyMeACoffee": {
+    "message": "ادعمني بقهوة ☕"
+  }
+}

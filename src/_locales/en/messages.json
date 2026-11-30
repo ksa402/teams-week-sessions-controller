@@ -1,0 +1,201 @@
+{
+  "appName": {
+    "message": "Teams Week Sessions Controller"
+  },
+  "appShortName": {
+    "message": "Teams Controller"
+  },
+  "appDesc": {
+    "message": "Batch configure all weekly sessions on Microsoft Teams & Outlook Calendar sequentially with a single click (mute mic, camera, chat, reactions)."
+  },
+  "popupTitle": {
+    "message": "Week Sessions Controller"
+  },
+  "calendarStatus": {
+    "message": "Calendar Status:"
+  },
+  "detectedCount": {
+    "message": "$COUNT$ sessions detected",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessions": {
+    "message": "Open Calendar (Week view)"
+  },
+  "inactive": {
+    "message": "Inactive"
+  },
+  "needsReload": {
+    "message": "Page reload required"
+  },
+  "reloadNotice": {
+    "message": "Teams calendar page needs a reload to activate the extension."
+  },
+  "reloadBtn": {
+    "message": "Reload Page Now 🔄"
+  },
+  "disableSettings": {
+    "message": "Meeting Options to Disable:"
+  },
+  "mic": {
+    "message": "🎤 Mute Microphone"
+  },
+  "cam": {
+    "message": "📷 Turn Off Camera"
+  },
+  "chat": {
+    "message": "💬 Disable Meeting Chat"
+  },
+  "reactions": {
+    "message": "👍 Disable Reactions"
+  },
+  "speedMode": {
+    "message": "⚡ Smart Adaptive Mode"
+  },
+  "speedDesc": {
+    "message": "Advances instantly once elements load"
+  },
+  "startBtn": {
+    "message": "🚀 Start Smart Batch Setup"
+  },
+  "stopBtn": {
+    "message": "⏹️ Cancel Operation"
+  },
+  "pauseBtn": {
+    "message": "⏸️ Pause"
+  },
+  "resumeBtn": {
+    "message": "▶️ Resume"
+  },
+  "refreshBtn": {
+    "message": "Rescan Calendar"
+  },
+  "tabLiveLog": {
+    "message": "Live Log"
+  },
+  "tabSessionsList": {
+    "message": "Sessions List"
+  },
+  "noteText": {
+    "message": "Note: A floating control widget appears directly on the calendar page for live progress tracking."
+  },
+  "statusReady": {
+    "message": "Ready to start"
+  },
+  "statusCompleted": {
+    "message": "🎉 Batch setup completed successfully!"
+  },
+  "statusCancelled": {
+    "message": "⏹️ Operation cancelled."
+  },
+  "widgetPillTitle": {
+    "message": "Open Week Sessions Control Panel"
+  },
+  "widgetPillText": {
+    "message": "Smart Quick Setup ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "widgetTitle": {
+    "message": "Smart Week Sessions Setup"
+  },
+  "collapseTitle": {
+    "message": "Minimize Window"
+  },
+  "processingSession": {
+    "message": "Processing session $CURRENT$ of $TOTAL$",
+    "placeholders": {
+      "CURRENT": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "completedCount": {
+    "message": "Completed ($TOTAL$/$TOTAL$)",
+    "placeholders": {
+      "TOTAL": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptySessionsHint": {
+    "message": "Click \"Rescan\" to detect sessions from calendar"
+  },
+  "statusPending": {
+    "message": "Pending"
+  },
+  "statusDone": {
+    "message": "Saved & Applied ✓"
+  },
+  "statusSkipped": {
+    "message": "Already Configured"
+  },
+  "statusFailed": {
+    "message": "Failed"
+  },
+  "badgeDoneLabel": {
+    "message": "✓ Done"
+  },
+  "logStarting": {
+    "message": "🚀 Starting smart batch setup for $COUNT$ weekly sessions...",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logCompleted": {
+    "message": "🎉 Smart batch setup completed!\n- Saved & applied: $DONE$\n- Pre-configured: $SKIPPED$\n- Errors: $ERRORS$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      },
+      "ERRORS": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPaused": {
+    "message": "⏸️ Operation paused..."
+  },
+  "logCancelled": {
+    "message": "⏹️ Operation cancelled."
+  },
+  "logHighlightsCleared": {
+    "message": "✨ Session highlight colors removed."
+  },
+  "logRescanned": {
+    "message": "🔄 Calendar rescanned: found $COUNT$ sessions.",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logDetected": {
+    "message": "✓ Detected $COUNT$ sessions in calendar.",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessionsAlert": {
+    "message": "No sessions found in the current calendar view!\nPlease ensure your calendar view is set to \"Week\" view."
+  },
+  "buyMeACoffee": {
+    "message": "Buy Me a Coffee ☕"
+  }
+}

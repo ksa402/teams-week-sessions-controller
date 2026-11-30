@@ -1,0 +1,201 @@
+{
+  "appName": {
+    "message": "Teams 周课程批量设置助手"
+  },
+  "appShortName": {
+    "message": "Teams 助手"
+  },
+  "appDesc": {
+    "message": "一键批量顺序配置 Microsoft Teams 和 Outlook 日历全周所有课程（静音麦克风、关闭摄像头、聊天和表情互动）。"
+  },
+  "popupTitle": {
+    "message": "全周课程批量设置"
+  },
+  "calendarStatus": {
+    "message": "日历状态:"
+  },
+  "detectedCount": {
+    "message": "检测到 $COUNT$ 节课程",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessions": {
+    "message": "打开日历（周视图）"
+  },
+  "inactive": {
+    "message": "未激活"
+  },
+  "needsReload": {
+    "message": "需要刷新页面"
+  },
+  "reloadNotice": {
+    "message": "请刷新 Teams 日历页面以激活扩展。"
+  },
+  "reloadBtn": {
+    "message": "立即刷新页面 🔄"
+  },
+  "disableSettings": {
+    "message": "禁用设置选项:"
+  },
+  "mic": {
+    "message": "🎤 静音麦克风"
+  },
+  "cam": {
+    "message": "📷 关闭摄像头"
+  },
+  "chat": {
+    "message": "💬 禁用会议聊天"
+  },
+  "reactions": {
+    "message": "👍 禁用表情互动"
+  },
+  "speedMode": {
+    "message": "⚡ 智能极速自适应模式"
+  },
+  "speedDesc": {
+    "message": "元素加载完毕后瞬间流转"
+  },
+  "startBtn": {
+    "message": "🚀 开始全周智能批量配置"
+  },
+  "stopBtn": {
+    "message": "⏹️ 取消操作"
+  },
+  "pauseBtn": {
+    "message": "⏸️ 暂停"
+  },
+  "resumeBtn": {
+    "message": "▶️ 继续"
+  },
+  "refreshBtn": {
+    "message": "重新扫描日历"
+  },
+  "tabLiveLog": {
+    "message": "实时日志"
+  },
+  "tabSessionsList": {
+    "message": "课程列表"
+  },
+  "noteText": {
+    "message": "提示：日历页面角上将显示悬浮面板，方便实时监控配置进度。"
+  },
+  "statusReady": {
+    "message": "准备就绪"
+  },
+  "statusCompleted": {
+    "message": "🎉 全周课程配置圆满完成！"
+  },
+  "statusCancelled": {
+    "message": "⏹️ 操作已取消。"
+  },
+  "widgetPillTitle": {
+    "message": "打开本周课程控制面板"
+  },
+  "widgetPillText": {
+    "message": "智能快速设置 ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "widgetTitle": {
+    "message": "智能课程快速配置"
+  },
+  "collapseTitle": {
+    "message": "最小化窗口"
+  },
+  "processingSession": {
+    "message": "正在处理课程：第 $CURRENT$ 节，共 $TOTAL$ 节",
+    "placeholders": {
+      "CURRENT": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "completedCount": {
+    "message": "已完成 ($TOTAL$/$TOTAL$)",
+    "placeholders": {
+      "TOTAL": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptySessionsHint": {
+    "message": "点击“重新扫描”以从日历中检测课程"
+  },
+  "statusPending": {
+    "message": "等待中"
+  },
+  "statusDone": {
+    "message": "已保存并应用 ✓"
+  },
+  "statusSkipped": {
+    "message": "已预先配置"
+  },
+  "statusFailed": {
+    "message": "失败"
+  },
+  "badgeDoneLabel": {
+    "message": "✓ 已完成"
+  },
+  "logStarting": {
+    "message": "🚀 开始智能快速配置本周 $COUNT$ 节课程...",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logCompleted": {
+    "message": "🎉 智能快速配置已完成！\n- 已保存并应用: $DONE$\n- 预先已配置: $SKIPPED$\n- 错误: $ERRORS$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      },
+      "ERRORS": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPaused": {
+    "message": "⏸️ 操作已暂停..."
+  },
+  "logCancelled": {
+    "message": "⏹️ 操作已取消。"
+  },
+  "logHighlightsCleared": {
+    "message": "✨ 已清除课程颜色高亮标记。"
+  },
+  "logRescanned": {
+    "message": "🔄 日历已重新扫描：发现 $COUNT$ 节课程。",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logDetected": {
+    "message": "✓ 在日历中检测到 $COUNT$ 节课程。",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessionsAlert": {
+    "message": "当前日历视图中未发现任何课程！\n请确保日历视图已设置为“周”（Week View）。"
+  },
+  "buyMeACoffee": {
+    "message": "请我喝杯咖啡 ☕"
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "appName": {
+    "message": "Teams Wöchentlicher Session-Controller"
+  },
+  "appShortName": {
+    "message": "Teams Controller"
+  },
+  "appDesc": {
+    "message": "Konfigurieren Sie alle wöchentlichen Meetings in Microsoft Teams und Outlook mit einem einzigen Klick (Mikrofon, Kamera, Chat, Reaktionen)."
+  },
+  "popupTitle": {
+    "message": "Wöchentlicher Session-Controller"
+  },
+  "calendarStatus": {
+    "message": "Kalender-Status:"
+  },
+  "detectedCount": {
+    "message": "$COUNT$ Einheiten erkannt",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessions": {
+    "message": "Kalender öffnen (Wochenansicht)"
+  },
+  "inactive": {
+    "message": "Inaktiv"
+  },
+  "needsReload": {
+    "message": "Neuladen erforderlich"
+  },
+  "reloadNotice": {
+    "message": "Bitte Teams-Kalender neu laden, um die Erweiterung zu aktivieren."
+  },
+  "reloadBtn": {
+    "message": "Seite jetzt neu laden 🔄"
+  },
+  "disableSettings": {
+    "message": "Zu deaktivierende Optionen:"
+  },
+  "mic": {
+    "message": "🎤 Mikrofon stummschalten"
+  },
+  "cam": {
+    "message": "📷 Kamera ausschalten"
+  },
+  "chat": {
+    "message": "💬 Chat deaktivieren"
+  },
+  "reactions": {
+    "message": "👍 Reaktionen deaktivieren"
+  },
+  "speedMode": {
+    "message": "⚡ Intelligenter Schnellmodus"
+  },
+  "speedDesc": {
+    "message": "Fährt fort sobald Elemente geladen sind"
+  },
+  "startBtn": {
+    "message": "🚀 Intelligente Einrichtung starten"
+  },
+  "stopBtn": {
+    "message": "⏹️ Vorgang abbrechen"
+  },
+  "pauseBtn": {
+    "message": "⏸️ Pause"
+  },
+  "resumeBtn": {
+    "message": "▶️ Fortsetzen"
+  },
+  "refreshBtn": {
+    "message": "Kalender erneut prüfen"
+  },
+  "tabLiveLog": {
+    "message": "Live-Protokoll"
+  },
+  "tabSessionsList": {
+    "message": "Sitzungsliste"
+  },
+  "noteText": {
+    "message": "Hinweis: Ein schwebendes Widget erscheint direkt im Kalender zur Live-Verfolgung."
+  },
+  "statusReady": {
+    "message": "Bereit zum Start"
+  },
+  "statusCompleted": {
+    "message": "🎉 Wöchentliche Einrichtung erfolgreich abgeschlossen!"
+  },
+  "statusCancelled": {
+    "message": "⏹️ Vorgang abgebrochen."
+  },
+  "widgetPillTitle": {
+    "message": "Wochensitzungs-Bedienfeld öffnen"
+  },
+  "widgetPillText": {
+    "message": "Intelligente Schnelleinrichtung ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "widgetTitle": {
+    "message": "Intelligente Sitzungskonfiguration"
+  },
+  "collapseTitle": {
+    "message": "Fenster minimieren"
+  },
+  "processingSession": {
+    "message": "Bearbeite Sitzung $CURRENT$ von $TOTAL$",
+    "placeholders": {
+      "CURRENT": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "completedCount": {
+    "message": "Abgeschlossen ($TOTAL$/$TOTAL$)",
+    "placeholders": {
+      "TOTAL": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptySessionsHint": {
+    "message": "Klicken Sie auf „Erneut scannen“, um Sitzungen zu erfassen"
+  },
+  "statusPending": {
+    "message": "Wartend"
+  },
+  "statusDone": {
+    "message": "Gespeichert & angewendet ✓"
+  },
+  "statusSkipped": {
+    "message": "Bereits konfiguriert"
+  },
+  "statusFailed": {
+    "message": "Fehlgeschlagen"
+  },
+  "badgeDoneLabel": {
+    "message": "✓ Erledigt"
+  },
+  "logStarting": {
+    "message": "🚀 Starte intelligente Konfiguration für $COUNT$ Sitzungen...",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logCompleted": {
+    "message": "🎉 Intelligente Konfiguration abgeschlossen!\n- Gespeichert & angewendet: $DONE$\n- Bereits konfiguriert: $SKIPPED$\n- Fehler: $ERRORS$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      },
+      "ERRORS": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPaused": {
+    "message": "⏸️ Vorgang pausiert..."
+  },
+  "logCancelled": {
+    "message": "⏹️ Vorgang abgebrochen."
+  },
+  "logHighlightsCleared": {
+    "message": "✨ Sitzungsmarkierungen entfernt."
+  },
+  "logRescanned": {
+    "message": "🔄 Kalender erneut gescannt: $COUNT$ Sitzungen gefunden.",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logDetected": {
+    "message": "✓ $COUNT$ Sitzungen im Kalender erfasst.",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessionsAlert": {
+    "message": "Keine Sitzungen im aktuellen Kalender gefunden!\nBitte stellen Sie sicher, dass die Ansicht auf „Woche“ eingestellt ist."
+  },
+  "buyMeACoffee": {
+    "message": "Spendier mir einen Kaffee ☕"
+  }
+}

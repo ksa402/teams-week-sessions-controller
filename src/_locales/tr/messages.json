@@ -1,0 +1,201 @@
+{
+  "appName": {
+    "message": "Teams Haftalık Ders Kontrolcüsü"
+  },
+  "appShortName": {
+    "message": "Teams Kontrolcü"
+  },
+  "appDesc": {
+    "message": "Microsoft Teams ve Outlook takvimindeki tüm haftalık dersleri tek tıkla toplu olarak yapılandırın (mikrofon, kamera, sohbet, tepkiler)."
+  },
+  "popupTitle": {
+    "message": "Haftalık Ders Kontrolcüsü"
+  },
+  "calendarStatus": {
+    "message": "Takvim Durumu:"
+  },
+  "detectedCount": {
+    "message": "$COUNT$ ders algılandı",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessions": {
+    "message": "Takvimi Açın (Haftalık Görünüm)"
+  },
+  "inactive": {
+    "message": "Etkin Değil"
+  },
+  "needsReload": {
+    "message": "Sayfayı Yenileme Gerekli"
+  },
+  "reloadNotice": {
+    "message": "Uzantıyı etkinleştirmek için Teams sayfasını yenileyin."
+  },
+  "reloadBtn": {
+    "message": "Sayfayı Şimdi Yenile 🔄"
+  },
+  "disableSettings": {
+    "message": "Devre Dışı Bırakılacak Ayarlar:"
+  },
+  "mic": {
+    "message": "🎤 Mikrofonu Kapat"
+  },
+  "cam": {
+    "message": "📷 Kamerayı Kapat"
+  },
+  "chat": {
+    "message": "💬 Sohbeti Kapat"
+  },
+  "reactions": {
+    "message": "👍 Tepkileri Kapat"
+  },
+  "speedMode": {
+    "message": "⚡ Hızlı Uyarlanabilir Mod"
+  },
+  "speedDesc": {
+    "message": "Öğeler yüklenir yüklenmez ilerler"
+  },
+  "startBtn": {
+    "message": "🚀 Akıllı Ayarlamayı Başlat"
+  },
+  "stopBtn": {
+    "message": "⏹️ İşlemi İptal Et"
+  },
+  "pauseBtn": {
+    "message": "⏸️ Duraklat"
+  },
+  "resumeBtn": {
+    "message": "▶️ Devam Et"
+  },
+  "refreshBtn": {
+    "message": "Takvimi Yeniden Tara"
+  },
+  "tabLiveLog": {
+    "message": "Canlı Günlük"
+  },
+  "tabSessionsList": {
+    "message": "Ders Listesi"
+  },
+  "noteText": {
+    "message": "Not: İlerlemeyi takip etmek için takvim sayfasında kayan bir kontrol paneli görünür."
+  },
+  "statusReady": {
+    "message": "Başlamaya hazır"
+  },
+  "statusCompleted": {
+    "message": "🎉 Toplu ayarlama başarıyla tamamlandı!"
+  },
+  "statusCancelled": {
+    "message": "⏹️ İşlem iptal edildi."
+  },
+  "widgetPillTitle": {
+    "message": "Haftalık Oturum Kontrol Panelini Aç"
+  },
+  "widgetPillText": {
+    "message": "Akıllı Hızlı Kurulum ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "widgetTitle": {
+    "message": "Akıllı Oturum Yapılandırması"
+  },
+  "collapseTitle": {
+    "message": "Pencereyi Küçült"
+  },
+  "processingSession": {
+    "message": "İşleniyor: $CURRENT$ / $TOTAL$ oturum",
+    "placeholders": {
+      "CURRENT": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "completedCount": {
+    "message": "Tamamlandı ($TOTAL$/$TOTAL$)",
+    "placeholders": {
+      "TOTAL": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptySessionsHint": {
+    "message": "Takvimdeki oturumları taramak için \"Yeniden Tara\"ya tıklayın"
+  },
+  "statusPending": {
+    "message": "Bekliyor"
+  },
+  "statusDone": {
+    "message": "Kaydedildi ve Uygulandı ✓"
+  },
+  "statusSkipped": {
+    "message": "Zaten Yapılandırıldı"
+  },
+  "statusFailed": {
+    "message": "Başarısız"
+  },
+  "badgeDoneLabel": {
+    "message": "✓ Yapıldı"
+  },
+  "logStarting": {
+    "message": "🚀 $COUNT$ haftalık oturum için akıllı kurulum başlatılıyor...",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logCompleted": {
+    "message": "🎉 Akıllı kurulum tamamlandı!\n- Kaydedildi ve uygulandı: $DONE$\n- Önceden yapılandırıldı: $SKIPPED$\n- Hatalar: $ERRORS$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      },
+      "ERRORS": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPaused": {
+    "message": "⏸️ İşlem duraklatıldı..."
+  },
+  "logCancelled": {
+    "message": "⏹️ İşlem iptal edildi."
+  },
+  "logHighlightsCleared": {
+    "message": "✨ Oturum vurguları temizlendi."
+  },
+  "logRescanned": {
+    "message": "🔄 Takvim yeniden tarandı: $COUNT$ oturum bulundu.",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logDetected": {
+    "message": "✓ Takvimde $COUNT$ oturum tespit edildi.",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessionsAlert": {
+    "message": "Mevcut takvimde oturum bulunamadı!\nLütfen takvim görünümünün \"Hafta\" olarak ayarlandığından emin olun."
+  },
+  "buyMeACoffee": {
+    "message": "Bana bir kahve ısmarlayın ☕"
+  }
+}

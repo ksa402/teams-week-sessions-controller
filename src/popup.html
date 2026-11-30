@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تحكم حصص الأسبوع - تيمز</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 340px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Cairo", "Tahoma", Roboto, sans-serif;
+      background: #181820;
+      color: #ffffff;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+
+    html[dir="rtl"] body {
+      direction: rtl;
+      text-align: right;
+    }
+
+    html[dir="ltr"] body {
+      direction: ltr;
+      text-align: left;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .header-icon {
+      font-size: 24px;
+      background: #5b5fc7;
+      border-radius: 8px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-title h1 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .header-title p {
+      font-size: 11px;
+      color: #9d9db3;
+    }
+
+    .status-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 14px;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .badge {
+      background: #5b5fc7;
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: bold;
+    }
+
+    /* Reload Banner */
+    .reload-banner {
+      display: none;
+      background: rgba(216, 129, 0, 0.15);
+      border: 1px solid #d88100;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .reload-banner p {
+      margin-bottom: 8px;
+      color: #ffd280;
+    }
+
+    .btn-reload {
+      background: #d88100;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    .btn-reload:hover {
+      background: #b56c00;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #b0b0c2;
+      margin-bottom: 8px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #dedee8;
+      cursor: pointer;
+    }
+
+    .checkbox-label input {
+      accent-color: #5b5fc7;
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    .speed-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: #c4c4d4;
+    }
+
+    .speed-select {
+      background: #282836;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: #5b5fc7;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #464feb;
+      box-shadow: 0 4px 12px rgba(70, 79, 235, 0.4);
+    }
+
+    .btn-danger {
+      background: #c50f1f;
+      color: #ffffff;
+      margin-top: 6px;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .note {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #8c8ca3;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .coffee-wrapper {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-coffee {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #FFDD00 0%, #FBBF24 100%);
+      color: #1a1a1a;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(251, 191, 36, 0.25);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      font-family: inherit;
+      border: none;
+    }
+
+    .btn-coffee:hover {
+      background: linear-gradient(135deg, #FFE53B 0%, #FF9900 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(251, 191, 36, 0.4);
+      color: #000000;
+    }
+
+    .coffee-icon {
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-icon">⚙️</div>
+    <div class="header-title">
+      <h1 data-i18n="popupTitle">تحكم حصص الأسبوع</h1>
+      <p>teams.cloud.microsoft & Outlook</p>
+    </div>
+  </div>
+
+  <!-- Banner shown when page needs reload -->
+  <div id="reload-banner" class="reload-banner">
+    <p data-i18n="reloadNotice">⚠️ تم تحديث الإضافة حديثاً. يرجى تحديث صفحة تيمز لتفعيل الاتصال.</p>
+    <button id="btn-do-reload" class="btn-reload" data-i18n="reloadBtn">🔄 تحديث صفحة تيمز الآن</button>
+  </div>
+
+  <div class="status-card">
+    <div class="status-row">
+      <span data-i18n="calendarStatus">حالة التقويم:</span>
+      <span id="detected-count" class="badge">...</span>
+    </div>
+  </div>
+
+  <div class="section-label" data-i18n="disableSettings">خيارات التعطيل للحصص:</div>
+  <div class="options-grid">
+    <label class="checkbox-label">
+      <input type="checkbox" id="pop-mic" checked>
+      <span data-i18n="mic">🎤 كتم المايكروفون</span>
+    </label>
+    <label class="checkbox-label">
+      <input type="checkbox" id="pop-cam" checked>
+      <span data-i18n="cam">📷 إيقاف الكاميرا</span>
+    </label>
+    <label class="checkbox-label">
+      <input type="checkbox" id="pop-chat" checked>
+      <span data-i18n="chat">💬 إيقاف الدردشة</span>
+    </label>
+    <label class="checkbox-label">
+      <input type="checkbox" id="pop-reactions" checked>
+      <span data-i18n="reactions">👍 إيقاف التفاعلات</span>
+    </label>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; background: rgba(91, 95, 199, 0.15); border: 1px solid rgba(127, 133, 245, 0.3); padding: 8px 10px; border-radius: 8px; font-size: 11px;">
+    <span style="color: #aab1fa; font-weight: bold;" data-i18n="speedMode">⚡ وضع تكيفي فائق السرعة</span>
+    <span style="color: #9d9db3; font-size: 10px;" data-i18n="speedDesc">ينتقل فور انتهاء التحميل وظهور العناصر</span>
+  </div>
+
+  <button id="pop-start-btn" class="btn btn-primary" data-i18n="startBtn">
+    🚀 ابدأ الضبط الذكي السريع للأسبوع
+  </button>
+  <button id="pop-stop-btn" class="btn btn-danger" style="display: none;" data-i18n="stopBtn">
+    ⏹️ إلغاء العملية
+  </button>
+
+  <p class="note" data-i18n="noteText">
+    💡 ملاحظة: تظهر لوحة تحكم عائمة مباشرة في زاوية صفحة التقويم لسهولة المتابعة أثناء ضبط الحصص.
+  </p>
+
+  <div class="coffee-wrapper">
+    <a href="https://buymeacoffee.com/hxh3mk" target="_blank" rel="noopener noreferrer" class="btn-coffee" id="btn-coffee">
+      <span class="coffee-icon">☕</span>
+      <span data-i18n="buyMeACoffee">ادعمني بقهوة ☕</span>
+    </a>
+  </div>
+
+  <script src="locales.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

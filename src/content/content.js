@@ -1,5 +1,5 @@
 /**
- * Teams Week Controller: content script.
+ * Teams Week Sessions Controller: content script.
  */
 
 (function () {

@@ -1,5 +1,5 @@
 /**
- * Teams Week Controller: interface translations.
+ * Teams Week Sessions Controller: interface translations.
  */
 
 (function (global) {

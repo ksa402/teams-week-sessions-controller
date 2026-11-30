@@ -1,5 +1,5 @@
 /**
- * Teams Week Controller: toolbar popup logic.
+ * Teams Week Sessions Controller: toolbar popup logic.
  */
 
 document.addEventListener('DOMContentLoaded', async () => {

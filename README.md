@@ -27,6 +27,8 @@ Configure the meeting options of a whole week of Microsoft Teams sessions in one
 
 Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/nmfdkpoddkgbjecelnbhgdgikhbbhdge).
 
+Or download the zip from the [latest release](https://github.com/ksa402/teams-week-sessions-controller/releases/latest), extract it, and add the folder with **Load unpacked** in `chrome://extensions` (Developer mode).
+
 To run it from source:
 
 1. Clone this repository.

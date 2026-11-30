@@ -3,12 +3,10 @@
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
-  let currentLang = 'ar';
   let currentDict = {};
 
   function applyLanguage(lang) {
     if (!lang) lang = 'ar';
-    currentLang = lang;
     currentDict =
       (typeof TWC_I18N !== 'undefined' && TWC_I18N[lang]) ||
       (typeof TWC_I18N !== 'undefined' && TWC_I18N['ar']) ||

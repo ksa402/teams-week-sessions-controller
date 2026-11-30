@@ -25,17 +25,6 @@
 
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-  async function waitWithPause(ms) {
-    const start = Date.now();
-    while (Date.now() - start < ms) {
-      if (state.shouldStop) return;
-      while (state.isPaused && !state.shouldStop) {
-        await sleep(150);
-      }
-      await sleep(30);
-    }
-  }
-
   // --- Check if Element is Visible on Screen ---
   function isElementVisible(elem) {
     if (!elem) return false;
@@ -61,7 +50,7 @@
         await sleep(150);
       }
 
-      let el = null;
+      let el;
       if (typeof checkFn === 'function') {
         el = checkFn();
       } else {
@@ -1043,7 +1032,7 @@
     // 6. Fast Adaptive Wait for Apply ("تطبيق") Button to be enabled
     logMessage(`🔍 بانتظار زر "تطبيق"...`);
 
-    let applyBtn = null;
+    let applyBtn;
     const startWaitApply = Date.now();
     while (Date.now() - startWaitApply < 4000) {
       applyBtn = findApplyButton();

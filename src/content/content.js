@@ -1274,6 +1274,7 @@
           if (loc.startsWith('tr')) return 'tr';
           if (loc.startsWith('ur')) return 'ur';
           if (loc.startsWith('hi')) return 'hi';
+          if (loc.startsWith('bn')) return 'bn';
           if (loc.startsWith('pt')) return 'pt_BR';
           if (loc.startsWith('id')) return 'id';
           if (loc.startsWith('ru')) return 'ru';
@@ -1305,6 +1306,7 @@
       if (htmlLang.startsWith('tr')) return 'tr';
       if (htmlLang.startsWith('ur')) return 'ur';
       if (htmlLang.startsWith('hi')) return 'hi';
+      if (htmlLang.startsWith('bn')) return 'bn';
       if (htmlLang.startsWith('pt')) return 'pt_BR';
       if (htmlLang.startsWith('id')) return 'id';
       if (htmlLang.startsWith('ru')) return 'ru';

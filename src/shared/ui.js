@@ -12,6 +12,7 @@
   const SUPPORT_URL = 'https://buymeacoffee.com/ksa402';
   const NAMES = {
     ar: 'العربية',
+    bn: 'বাংলা',
     en: 'English',
     de: 'Deutsch',
     es: 'Español',
@@ -33,6 +34,7 @@
   };
   const SUPPORT = {
     ar: 'ادعم المطوّر',
+    bn: 'ডেভেলপারকে সহায়তা করুন',
     en: 'Support the developer',
     de: 'Entwickler unterstützen',
     es: 'Apoyar al desarrollador',

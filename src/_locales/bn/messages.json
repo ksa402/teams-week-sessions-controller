@@ -1,0 +1,201 @@
+{
+  "appName": {
+    "message": "টিমস সপ্তাহের সেশন নিয়ন্ত্রক"
+  },
+  "appShortName": {
+    "message": "টিমস নিয়ন্ত্রক"
+  },
+  "appDesc": {
+    "message": "এক ক্লিকে Microsoft Teams ও Outlook ক্যালেন্ডারে সপ্তাহের সব সেশনের সেটিং একসাথে ঠিক করুন (মাইক, ক্যামেরা, চ্যাট, রিঅ্যাকশন বন্ধ)।"
+  },
+  "popupTitle": {
+    "message": "সপ্তাহের সেশন নিয়ন্ত্রক"
+  },
+  "calendarStatus": {
+    "message": "ক্যালেন্ডারের অবস্থা"
+  },
+  "detectedCount": {
+    "message": "$COUNT$টি সেশন পাওয়া গেছে",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessions": {
+    "message": "ক্যালেন্ডার খুলুন (সপ্তাহ ভিউ)"
+  },
+  "inactive": {
+    "message": "নিষ্ক্রিয়"
+  },
+  "needsReload": {
+    "message": "পেজ রিলোড করতে হবে"
+  },
+  "reloadNotice": {
+    "message": "এক্সটেনশন চালু করতে Teams পেজটি রিলোড করুন।"
+  },
+  "reloadBtn": {
+    "message": "এখনই রিলোড করুন"
+  },
+  "disableSettings": {
+    "message": "যেসব মিটিং অপশন বন্ধ করবেন"
+  },
+  "mic": {
+    "message": "মাইক মিউট করুন"
+  },
+  "cam": {
+    "message": "ক্যামেরা বন্ধ করুন"
+  },
+  "chat": {
+    "message": "মিটিং চ্যাট বন্ধ করুন"
+  },
+  "reactions": {
+    "message": "রিঅ্যাকশন বন্ধ করুন"
+  },
+  "speedMode": {
+    "message": "স্মার্ট স্বয়ংক্রিয় গতি"
+  },
+  "speedDesc": {
+    "message": "উপাদান লোড হওয়ামাত্র পরের ধাপে যায়"
+  },
+  "startBtn": {
+    "message": "স্মার্ট সেটআপ শুরু করুন"
+  },
+  "stopBtn": {
+    "message": "বাতিল করুন"
+  },
+  "pauseBtn": {
+    "message": "বিরতি"
+  },
+  "resumeBtn": {
+    "message": "আবার চালু"
+  },
+  "refreshBtn": {
+    "message": "ক্যালেন্ডার আবার স্ক্যান করুন"
+  },
+  "tabLiveLog": {
+    "message": "লাইভ লগ"
+  },
+  "tabSessionsList": {
+    "message": "সেশনের তালিকা"
+  },
+  "noteText": {
+    "message": "টীকা: অগ্রগতি দেখার জন্য ক্যালেন্ডার পেজেই একটি ভাসমান উইজেট দেখা যাবে।"
+  },
+  "statusReady": {
+    "message": "শুরু করার জন্য প্রস্তুত"
+  },
+  "statusCompleted": {
+    "message": "সেটআপ সফলভাবে শেষ হয়েছে!"
+  },
+  "statusCancelled": {
+    "message": "কাজ বাতিল করা হয়েছে।"
+  },
+  "widgetPillTitle": {
+    "message": "সপ্তাহের সেশন নিয়ন্ত্রণ প্যানেল খুলুন"
+  },
+  "widgetPillText": {
+    "message": "স্মার্ট কুইক সেটআপ ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "widgetTitle": {
+    "message": "সপ্তাহের সেশনের স্মার্ট সেটআপ"
+  },
+  "collapseTitle": {
+    "message": "উইন্ডো ছোট করুন"
+  },
+  "processingSession": {
+    "message": "$TOTAL$টির মধ্যে $CURRENT$ নম্বর সেশন চলছে",
+    "placeholders": {
+      "CURRENT": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      }
+    }
+  },
+  "completedCount": {
+    "message": "সম্পন্ন ($TOTAL$/$TOTAL$)",
+    "placeholders": {
+      "TOTAL": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptySessionsHint": {
+    "message": "সেশন খুঁজতে \"আবার স্ক্যান করুন\" চাপুন"
+  },
+  "statusPending": {
+    "message": "অপেক্ষায়"
+  },
+  "statusDone": {
+    "message": "সেভ ও প্রয়োগ হয়েছে ✓"
+  },
+  "statusSkipped": {
+    "message": "আগেই ঠিক করা ছিল"
+  },
+  "statusFailed": {
+    "message": "হয়নি"
+  },
+  "badgeDoneLabel": {
+    "message": "✓ হয়েছে"
+  },
+  "logStarting": {
+    "message": "$COUNT$টি সেশনের সেটআপ শুরু হচ্ছে...",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logCompleted": {
+    "message": "সেটআপ শেষ হয়েছে!\n- সেভ ও প্রয়োগ: $DONE$\n- আগেই ঠিক ছিল: $SKIPPED$\n- ত্রুটি: $ERRORS$",
+    "placeholders": {
+      "DONE": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      },
+      "ERRORS": {
+        "content": "$3"
+      }
+    }
+  },
+  "logPaused": {
+    "message": "কাজ থামানো হয়েছে..."
+  },
+  "logCancelled": {
+    "message": "কাজ বাতিল করা হয়েছে।"
+  },
+  "logHighlightsCleared": {
+    "message": "সেশনের হাইলাইট রং সরানো হয়েছে।"
+  },
+  "logRescanned": {
+    "message": "ক্যালেন্ডার আবার স্ক্যান হয়েছে: $COUNT$টি সেশন পাওয়া গেছে।",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "logDetected": {
+    "message": "✓ ক্যালেন্ডারে $COUNT$টি সেশন পাওয়া গেছে।",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSessionsAlert": {
+    "message": "বর্তমান ক্যালেন্ডার ভিউতে কোনো সেশন পাওয়া যায়নি!\nক্যালেন্ডার \"সপ্তাহ\" ভিউতে আছে কি না দেখুন।"
+  },
+  "buyMeACoffee": {
+    "message": "Buy Me a Coffee"
+  }
+}

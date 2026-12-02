@@ -1,5 +1,6 @@
 ## الجديد
 
+- دعم ثلاث لغات جديدة: **البنغالية والهندية والأردية** (النافذة والأزرار داخل الصفحة، والأردية من اليمين لليسار).
 - تصميم موحد جديد، بالعربية والإنجليزية، ويتبع الوضع الفاتح أو الداكن في جهازك.
 - اللوحة العائمة بنفس التصميم، واختيار اللغة من النافذة (12 لغة).
 - إصلاح: خطأ يوقف السجل مع البرتغالية والصينية.
@@ -8,6 +9,7 @@
 
 ## What's new
 
+- Three new languages: **Bengali, Hindi and Urdu** (popup and on-page text; Urdu reads right to left).
 - New shared design, in Arabic and English, following your light or dark system theme.
 - The floating panel shares the design; pick any of 12 languages in the popup.
 - Fixed: an error in the log with Portuguese and Chinese.

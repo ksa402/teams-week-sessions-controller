@@ -3,7 +3,7 @@
   "default_locale": "ar",
   "name": "__MSG_appName__",
   "short_name": "__MSG_appShortName__",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "__MSG_appDesc__",
   "icons": {
     "16": "icons/icon16.png",

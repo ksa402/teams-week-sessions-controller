@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Teams 주간 세션 컨트롤러"
+  },
+  "appShortName": {
+    "message": "Teams 컨트롤러"
+  },
+  "appDesc": {
+    "message": "Microsoft Teams와 Outlook 캘린더의 주간 세션을 클릭 한 번으로 설정: 마이크, 카메라, 채팅, 반응."
+  }
+}

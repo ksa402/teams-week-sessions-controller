@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Teams 週間セッション コントローラー"
+  },
+  "appShortName": {
+    "message": "Teams コントローラー"
+  },
+  "appDesc": {
+    "message": "Microsoft Teams と Outlook の週間セッションをワンクリックで設定：マイク、カメラ、チャット、リアクション。"
+  }
+}

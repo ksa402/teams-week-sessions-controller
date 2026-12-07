@@ -17,12 +17,11 @@ Configure the meeting options of a whole week of Microsoft Teams sessions in one
 
 ## Features
 
-- One shared design in Arabic and English, light or dark with your system
+- 18 languages: Arabic, English, Spanish, Portuguese, French, German, Italian, Turkish, Indonesian, Filipino, Russian, Chinese, Japanese, Korean, Hindi, Bengali, Urdu and Persian; light or dark with your system
 - Finds the sessions in the calendar's week view
 - Turns off microphone, camera, chat and reactions, as you choose
 - Floating panel with progress and a live log
 - Pause, resume and stop at any point
-- 12 interface languages
 
 ![Screenshot](store/screenshot2_1280x800.png)
 

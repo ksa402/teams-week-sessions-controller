@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Teams Week Sessions Controller"
+  },
+  "appShortName": {
+    "message": "Teams Controller"
+  },
+  "appDesc": {
+    "message": "I-set up sa isang click ang lahat ng lingguhang session sa Microsoft Teams at Outlook: mic, camera, chat at reactions."
+  }
+}

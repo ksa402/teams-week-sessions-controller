@@ -1,0 +1,11 @@
+{
+  "appName": {
+    "message": "Controllo lezioni settimanali di Teams"
+  },
+  "appShortName": {
+    "message": "Controllo Teams"
+  },
+  "appDesc": {
+    "message": "Configura in un clic tutte le lezioni settimanali di Microsoft Teams e Outlook: microfono, fotocamera, chat e reazioni."
+  }
+}

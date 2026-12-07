@@ -24,6 +24,8 @@ Configure the meeting options of a whole week of Microsoft Teams sessions in one
 - Pause, resume and stop at any point
 - 12 interface languages
 
+![Screenshot](store/screenshot2_1280x800.png)
+
 ## Install
 
 Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/nmfdkpoddkgbjecelnbhgdgikhbbhdge).

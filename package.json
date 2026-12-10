@@ -1,6 +1,6 @@
 {
   "name": "teams-week-sessions-controller",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "scripts": {
     "format": "prettier --write src",
